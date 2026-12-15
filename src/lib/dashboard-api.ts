@@ -451,3 +451,46 @@ export function clearCloudAiContext(
     method: 'DELETE',
   });
 }
+
+export interface AnalyticsBreakdownSkill {
+  skill: string;
+  count: number;
+  percentage: number;
+}
+
+export interface AnalyticsBreakdownFeature {
+  feature: string;
+  count: number;
+  percentage: number;
+}
+
+export interface AnalyticsBreakdownProvider {
+  provider: string;
+  count: number;
+  percentage: number;
+}
+
+export interface DashboardAnalyticsResponse {
+  windowDays: 7 | 30 | 90;
+  totals: {
+    totalQuestions: number;
+    starredCount: number;
+    avgLatencyMs: number;
+    totalContentBytes: number;
+    totalSessions: number;
+  };
+  bySkill: AnalyticsBreakdownSkill[];
+  byFeature: AnalyticsBreakdownFeature[];
+  byProvider: AnalyticsBreakdownProvider[];
+  dailyActivity: Array<{ date: string; count: number }>;
+}
+
+export function fetchDashboardAnalytics(
+  accessToken: string,
+  days: 7 | 30 | 90 = 30
+): Promise<DashboardAnalyticsResponse> {
+  return callBackendJson<DashboardAnalyticsResponse>(
+    `/v1/dashboard/analytics?days=${days}`,
+    accessToken
+  );
+}

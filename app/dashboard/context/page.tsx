@@ -233,6 +233,10 @@ export default function DashboardContextPage() {
               <Link href="/dashboard/sessions" className="text-xs font-mono text-[#DFD9FF] hover:text-[#968BFF]">
                 Sessions
               </Link>
+              <span className="text-[#A5A9C5]/40">·</span>
+              <Link href="/dashboard/analytics" className="text-xs font-mono text-[#DFD9FF] hover:text-[#968BFF]">
+                Analytics
+              </Link>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#FEFEFF] flex items-center gap-2.5">
               <Briefcase className="w-7 h-7 text-[#968BFF]" />
