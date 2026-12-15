@@ -4,7 +4,8 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Download, Menu, X } from 'lucide-react';
+import { Download, Menu, X, LayoutDashboard, LogIn } from 'lucide-react';
+import { useWebSession } from '@/hooks/useWebSession';
 
 interface SiteNavbarProps {
   onOpenDownload?: () => void;
@@ -12,6 +13,7 @@ interface SiteNavbarProps {
 
 export function SiteNavbar({ onOpenDownload }: SiteNavbarProps) {
   const pathname = usePathname();
+  const { user, loading: authLoading } = useWebSession();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -104,7 +106,33 @@ export function SiteNavbar({ onOpenDownload }: SiteNavbarProps) {
         </nav>
 
         {/* Right CTA */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
+          {!authLoading && user ? (
+            <Link
+              href="/dashboard"
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono font-semibold border transition-all focus:outline-none focus:ring-2 focus:ring-[#968BFF]/50 ${
+                pathname.startsWith('/dashboard')
+                  ? 'bg-[#968BFF]/20 border-[#968BFF] text-[#FEFEFF]'
+                  : 'bg-[#141727] border-[#968BFF]/30 text-[#DFD9FF] hover:border-[#968BFF]'
+              }`}
+            >
+              <LayoutDashboard className="w-3.5 h-3.5 text-[#968BFF]" />
+              <span className="hidden sm:inline">Dashboard</span>
+            </Link>
+          ) : (
+            <Link
+              href="/login"
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono font-semibold border transition-all focus:outline-none focus:ring-2 focus:ring-[#968BFF]/50 ${
+                pathname === '/login'
+                  ? 'bg-[#968BFF]/20 border-[#968BFF] text-[#FEFEFF]'
+                  : 'bg-[#141727] border-[#968BFF]/30 text-[#DFD9FF] hover:border-[#968BFF]'
+              }`}
+            >
+              <LogIn className="w-3.5 h-3.5 text-[#968BFF]" />
+              <span className="hidden sm:inline">Sign In</span>
+            </Link>
+          )}
+
           <Link
             href="/download"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-semibold transition-all shadow-[0_4px_20px_-2px_rgba(150,139,255,0.45)] hover:shadow-[0_6px_25px_-2px_rgba(150,139,255,0.65)] hover:brightness-110 active:scale-95 bg-gradient-to-r from-[#968BFF] to-[#5F84FF] text-white cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#968BFF]/50"
@@ -153,6 +181,23 @@ export function SiteNavbar({ onOpenDownload }: SiteNavbarProps) {
               );
             })}
             <div className="pt-2 border-t border-[#968BFF]/15 mt-1 flex flex-col gap-2">
+              <Link
+                href={!authLoading && user ? '/dashboard' : '/login'}
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#141727] border border-[#968BFF]/30 text-[#DFD9FF] font-semibold text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#968BFF]/50"
+              >
+                {!authLoading && user ? (
+                  <>
+                    <LayoutDashboard className="w-3.5 h-3.5 text-[#968BFF]" />
+                    <span>Dashboard</span>
+                  </>
+                ) : (
+                  <>
+                    <LogIn className="w-3.5 h-3.5 text-[#968BFF]" />
+                    <span>Sign In</span>
+                  </>
+                )}
+              </Link>
               <Link
                 href="/download"
                 onClick={() => setMobileMenuOpen(false)}
