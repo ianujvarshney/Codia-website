@@ -186,3 +186,108 @@ export function createBillingPortal(accessToken: string): Promise<{ portalUrl: s
     body: JSON.stringify({}),
   });
 }
+
+export type HistorySortBy = 'created_at' | 'content_bytes' | 'latency_ms' | 'feature_key' | 'is_starred';
+export type HistorySortOrder = 'asc' | 'desc';
+
+export interface HistoryListParams {
+  q?: string;
+  feature?: string[];
+  mode?: string[];
+  provider?: 'gemini' | 'claude' | '';
+  skill?: string;
+  starred?: boolean | null;
+  from?: string;
+  to?: string;
+  sortBy?: HistorySortBy;
+  sortOrder?: HistorySortOrder;
+  limit?: number;
+  offset?: number;
+}
+
+export interface HistoryListResponse {
+  items: HistoryItemSummary[];
+  total: number;
+  limit: number;
+  offset: number;
+  sort: {
+    sortBy: HistorySortBy;
+    sortOrder: HistorySortOrder;
+  };
+  appliedFilters: Record<string, unknown>;
+}
+
+export function fetchHistoryList(
+  accessToken: string,
+  params: HistoryListParams = {}
+): Promise<HistoryListResponse> {
+  const qs = new URLSearchParams();
+  if (params.q && params.q.trim()) qs.set('q', params.q.trim());
+  if (params.feature && params.feature.length > 0) qs.set('feature', params.feature.join(','));
+  if (params.mode && params.mode.length > 0) qs.set('mode', params.mode.join(','));
+  if (params.provider) qs.set('provider', params.provider);
+  if (params.skill && params.skill.trim()) qs.set('skill', params.skill.trim().toLowerCase());
+  if (typeof params.starred === 'boolean') qs.set('starred', String(params.starred));
+  if (params.from) qs.set('from', params.from);
+  if (params.to) qs.set('to', params.to);
+  if (params.sortBy) qs.set('sortBy', params.sortBy);
+  if (params.sortOrder) qs.set('sortOrder', params.sortOrder);
+  if (typeof params.limit === 'number') qs.set('limit', String(params.limit));
+  if (typeof params.offset === 'number') qs.set('offset', String(params.offset));
+
+  const query = qs.toString();
+  return callBackendJson<HistoryListResponse>(
+    query ? `/v1/dashboard/history?${query}` : '/v1/dashboard/history',
+    accessToken
+  );
+}
+
+export function fetchHistoryItemDetail(
+  accessToken: string,
+  requestId: string
+): Promise<{ item: HistoryItemSummary }> {
+  return callBackendJson<{ item: HistoryItemSummary }>(
+    `/v1/dashboard/history/${encodeURIComponent(requestId)}`,
+    accessToken
+  );
+}
+
+export function toggleHistoryItemStar(
+  accessToken: string,
+  requestId: string,
+  isStarred: boolean
+): Promise<{ item: HistoryItemSummary }> {
+  return callBackendJson<{ item: HistoryItemSummary }>(
+    `/v1/dashboard/history/${encodeURIComponent(requestId)}`,
+    accessToken,
+    {
+      method: 'PATCH',
+      body: JSON.stringify({ isStarred }),
+    }
+  );
+}
+
+export function deleteHistoryItem(
+  accessToken: string,
+  requestId: string
+): Promise<{ deleted: boolean; requestId: string; reclaimedBytes: number; storage: StorageSummary }> {
+  return callBackendJson<{ deleted: boolean; requestId: string; reclaimedBytes: number; storage: StorageSummary }>(
+    `/v1/dashboard/history/${encodeURIComponent(requestId)}`,
+    accessToken,
+    {
+      method: 'DELETE',
+    }
+  );
+}
+
+export function clearAllHistoryItems(
+  accessToken: string
+): Promise<{ cleared: boolean; deletedCount: number; storage: StorageSummary }> {
+  return callBackendJson<{ cleared: boolean; deletedCount: number; storage: StorageSummary }>(
+    '/v1/dashboard/history',
+    accessToken,
+    {
+      method: 'DELETE',
+    }
+  );
+}
