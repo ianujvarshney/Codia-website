@@ -37,7 +37,7 @@ export default function PricingPage() {
             >
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               <KeyRound className="w-3.5 h-3.5 text-[#968BFF]" />
-              <span>Transparent Cost Architecture</span>
+              <span>Managed AI Subscriptions</span>
             </motion.div>
 
             <motion.h1
@@ -46,9 +46,9 @@ export default function PricingPage() {
               transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="text-4xl sm:text-6xl font-extrabold text-[#FEFEFF] tracking-tight leading-[1.12]"
             >
-              Free Desktop Client.{' '}
+              Start Free.{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FEFEFF] via-[#968BFF] to-[#5F84FF]">
-                Direct Provider Pricing.
+                Scale Your Interviews.
               </span>
             </motion.h1>
 
@@ -58,7 +58,7 @@ export default function PricingPage() {
               transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
               className="mt-5 text-base sm:text-lg text-[#A5A9C5] leading-relaxed max-w-2xl mx-auto"
             >
-              Codia does not charge subscription fees or resell AI tokens at inflated markups. You supply your own API keys and pay model providers directly, or run local speech models at zero API cost.
+              Every new Codia account starts with 5 Managed AI questions free. Subscribe to Codia Pro or Team inside the app to unlock 500–2,000 monthly questions, Screenshot OCR, Live Speech, Meeting Recap, and Resume Context.
             </motion.p>
 
             {/* Quick Assurance Pills */}
@@ -68,7 +68,7 @@ export default function PricingPage() {
               transition={{ duration: 0.65, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="mt-6 flex flex-wrap items-center justify-center gap-2"
             >
-              {['$0 Platform Markup', 'Direct AI Studio / Anthropic Billing', 'Optional Local whisper.cpp (0 API Cost)', 'Zero Recurring Subscriptions'].map((tag) => (
+              {['5 Free Trial Questions', 'Zero API Key Setup', 'Gemini & Claude Managed Proxy', 'Cancel Anytime via Dodo Portal'].map((tag) => (
                 <span
                   key={tag}
                   className="px-3.5 py-1 rounded-full text-xs font-mono bg-[#141727]/80 border border-[#968BFF]/20 text-[#DFD9FF] shadow-sm"
@@ -94,31 +94,31 @@ export default function PricingPage() {
               <Coins className="w-6 h-6" />
             </div>
             <h3 className="text-xl sm:text-2xl font-bold text-[#FEFEFF]">
-              Direct Provider Economics · Zero Middleman Fees
+              Simple Managed Billing · Instant App Sync
             </h3>
             <p className="text-xs sm:text-sm text-[#A5A9C5] mt-2 max-w-xl mx-auto leading-relaxed">
-              Codia operates purely as a client-side orchestrator. You do not purchase monthly software subscriptions from us. You interact directly with AI model providers using your personal credentials.
+              Sign in with GitHub or Google inside the Codia desktop client to track your question quota and manage subscriptions seamlessly via Dodo Payments.
             </p>
 
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-[#FEFEFF] font-mono text-left max-w-3xl mx-auto">
               <div className="p-3.5 rounded-xl bg-[#0D0F1B] border border-[#968BFF]/15">
-                <span className="text-[#968BFF] font-bold block mb-1">Direct API Billing</span>
+                <span className="text-[#968BFF] font-bold block mb-1">Managed Cloud Proxy</span>
                 <p className="text-[#A5A9C5] text-[11px] font-sans">
-                  Pay Google AI Studio or Anthropic directly per million tokens at standard market developer rates.
+                  Access Gemini and Claude models directly through Codia servers with one unified monthly question quota.
                 </p>
               </div>
 
               <div className="p-3.5 rounded-xl bg-[#0D0F1B] border border-[#968BFF]/15">
-                <span className="text-emerald-400 font-bold block mb-1">Local Compute Option</span>
+                <span className="text-emerald-400 font-bold block mb-1">Signed Entitlements</span>
                 <p className="text-[#A5A9C5] text-[11px] font-sans">
-                  Optional local whisper.cpp speech transcription runs on your local GPU or CPU when configured with a local binary and model, generating zero third-party speech API costs. AI reasoning uses your configured cloud provider.
+                  Every checkout syncs Ed25519-signed plan entitlements directly to your desktop app within seconds.
                 </p>
               </div>
 
               <div className="p-3.5 rounded-xl bg-[#0D0F1B] border border-[#968BFF]/15">
-                <span className="text-[#FEFEFF] font-bold block mb-1">Total Control</span>
+                <span className="text-[#FEFEFF] font-bold block mb-1">Self-Serve Portal</span>
                 <p className="text-[#A5A9C5] text-[11px] font-sans">
-                  Set rate limits, spending caps, and usage quotas directly in your model provider dashboards.
+                  Download invoices, update payment methods, or cancel anytime through your Dodo Customer Portal.
                 </p>
               </div>
             </div>
