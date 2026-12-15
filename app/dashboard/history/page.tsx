@@ -123,7 +123,10 @@ export default function DashboardHistoryPage() {
   const [appliedQuery, setAppliedQuery] = useState<string>('');
   const [selectedFeatures, setSelectedFeatures] = useState<string[]>([]);
   const [providerFilter, setProviderFilter] = useState<'gemini' | 'claude' | ''>('');
-  const [skillFilter, setSkillFilter] = useState<string>('');
+  const [skillFilter, setSkillFilter] = useState<string>(() => {
+    if (typeof window === 'undefined') return '';
+    return new URLSearchParams(window.location.search).get('skill')?.trim().toLowerCase() || '';
+  });
   const [sessionIdFilter, setSessionIdFilter] = useState<string>(() => {
     if (typeof window === 'undefined') return '';
     return new URLSearchParams(window.location.search).get('sessionId')?.trim() || '';
@@ -461,6 +464,10 @@ export default function DashboardHistoryPage() {
               <span className="text-[#A5A9C5]/40">·</span>
               <Link href="/dashboard/context" className="text-xs font-mono text-[#DFD9FF] hover:text-[#968BFF]">
                 Resume &amp; JD
+              </Link>
+              <span className="text-[#A5A9C5]/40">·</span>
+              <Link href="/dashboard/analytics" className="text-xs font-mono text-[#DFD9FF] hover:text-[#968BFF]">
+                Analytics
               </Link>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#FEFEFF]">

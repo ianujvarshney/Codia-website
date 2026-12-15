@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import {
   Activity,
   AlertTriangle,
+  BarChart3,
   Briefcase,
   CheckCircle2,
   Clock,
@@ -232,6 +233,13 @@ export default function DashboardOverviewPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              href="/dashboard/analytics"
+              className="px-4 py-2.5 rounded-xl bg-[#0D0F1B] border border-[#968BFF]/30 text-xs font-mono font-semibold text-[#DFD9FF] hover:border-[#968BFF] inline-flex items-center gap-2"
+            >
+              <BarChart3 className="w-3.5 h-3.5 text-[#968BFF]" />
+              <span>Analytics</span>
+            </Link>
             <Link
               href="/dashboard/context"
               className="px-4 py-2.5 rounded-xl bg-[#0D0F1B] border border-[#968BFF]/30 text-xs font-mono font-semibold text-[#DFD9FF] hover:border-[#968BFF] inline-flex items-center gap-2"
