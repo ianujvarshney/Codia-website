@@ -12,6 +12,7 @@ import {
   Database,
   Download,
   Gift,
+  History,
   Loader2,
   LogOut,
   PauseCircle,
@@ -229,6 +230,13 @@ export default function DashboardOverviewPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              href="/dashboard/history"
+              className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#968BFF] to-[#5F84FF] text-white text-xs font-mono font-bold inline-flex items-center gap-2 hover:brightness-110 transition-all"
+            >
+              <History className="w-3.5 h-3.5" />
+              <span>Questions History</span>
+            </Link>
             <button
               type="button"
               onClick={loadOverview}
@@ -541,17 +549,21 @@ export default function DashboardOverviewPage() {
           <section className="lg:col-span-2 rounded-3xl bg-[#141727]/85 border border-[#968BFF]/20 p-6">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
               <h2 className="text-base font-bold text-[#FEFEFF]">Recent Questions</h2>
-              <span className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-[#0D0F1B] border border-[#968BFF]/20 text-[#A5A9C5]">
-                Full Filterable History & Sorting coming next
-              </span>
+              <Link
+                href="/dashboard/history"
+                className="text-xs font-mono px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#968BFF] to-[#5F84FF] text-white font-semibold hover:brightness-110 transition-all"
+              >
+                Open Full History &amp; Filters →
+              </Link>
             </div>
 
             {overview && overview.recentItems.length > 0 ? (
               <div className="space-y-3">
                 {overview.recentItems.map((item) => (
-                  <div
+                  <Link
                     key={item.requestId}
-                    className="rounded-2xl bg-[#0D0F1B]/80 border border-[#968BFF]/15 p-4"
+                    href={`/dashboard/history?requestId=${encodeURIComponent(item.requestId)}`}
+                    className="block rounded-2xl bg-[#0D0F1B]/80 border border-[#968BFF]/15 hover:border-[#968BFF]/60 p-4 transition-all"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#A5A9C5] mb-1.5">
                       <div className="flex items-center gap-2">
@@ -566,7 +578,7 @@ export default function DashboardOverviewPage() {
                     <p className="text-sm font-medium text-[#FEFEFF] line-clamp-2">
                       {item.questionPreview}
                     </p>
-                  </div>
+                  </Link>
                 ))}
               </div>
             ) : (
