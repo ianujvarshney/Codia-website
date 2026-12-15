@@ -12,7 +12,7 @@ export function SiteFooter() {
     { label: 'Features & Architecture', href: '/features' },
     { label: 'Interview Specialization', href: '/how-it-works' },
     { label: 'Stealth & Window Protection', href: '/stealth' },
-    { label: 'Pricing & BYOK Model', href: '/pricing' },
+    { label: 'Pricing & Plans', href: '/pricing' },
     { label: 'Security Architecture', href: '/security' },
     { label: 'Technical FAQ & Hotkeys', href: '/faq' },
     { label: 'Download Desktop Client', href: '/download' },
@@ -88,7 +88,7 @@ export function SiteFooter() {
           <div>
             <h4 className="text-xs font-mono uppercase tracking-wider text-[#968BFF] mb-4 font-semibold">Platform Transparency</h4>
             <p className="text-xs text-[#A5A9C5] leading-relaxed">
-              Codia utilizes operating-system content protection flags (<code className="text-[#DFD9FF] bg-[#141727] border border-[#968BFF]/20 px-1 py-0.5 rounded">SetWindowDisplayAffinity</code> on Windows / <code className="text-[#DFD9FF] bg-[#141727] border border-[#968BFF]/20 px-1 py-0.5 rounded">NSWindowSharingNone</code> on macOS). Content protection effectiveness varies by host OS configuration and capture hardware. AI reasoning uses your configured cloud provider (Gemini or Claude).
+              Codia utilizes operating-system content protection flags (<code className="text-[#DFD9FF] bg-[#141727] border border-[#968BFF]/20 px-1 py-0.5 rounded">SetWindowDisplayAffinity</code> on Windows / <code className="text-[#DFD9FF] bg-[#141727] border border-[#968BFF]/20 px-1 py-0.5 rounded">NSWindowSharingNone</code> on macOS). Content protection effectiveness varies by host OS configuration and capture hardware. Managed Cloud AI requests (Gemini &amp; Claude) are authenticated and metered via CodiaBackend.
             </p>
           </div>
         </div>
@@ -96,20 +96,23 @@ export function SiteFooter() {
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#A5A9C5]">
           <div>
-            &copy; {currentYear} Codia Technologies. Built with Next.js, Three.js, and React Three Fiber.
+            &copy; {currentYear} Codia Technologies. All rights reserved.
           </div>
-          <div className="flex flex-wrap items-center gap-6">
+          <div className="flex flex-wrap items-center gap-5">
             <Link href="/features" className="hover:text-[#FEFEFF] transition-colors">
               Features
             </Link>
-            <Link href="/security" className="hover:text-[#FEFEFF] transition-colors">
-              Security
+            <Link href="/pricing" className="hover:text-[#FEFEFF] transition-colors">
+              Pricing
             </Link>
-            <Link href="/stealth" className="hover:text-[#FEFEFF] transition-colors">
-              Stealth
+            <Link href="/terms" className="hover:text-[#FEFEFF] transition-colors">
+              Terms
             </Link>
-            <Link href="/faq" className="hover:text-[#FEFEFF] transition-colors">
-              FAQ
+            <Link href="/privacy" className="hover:text-[#FEFEFF] transition-colors">
+              Privacy
+            </Link>
+            <Link href="/refund-policy" className="hover:text-[#FEFEFF] transition-colors">
+              Refund Policy
             </Link>
             <Link href="/download" className="text-[#968BFF] hover:underline font-semibold">
               Download Client ↑
