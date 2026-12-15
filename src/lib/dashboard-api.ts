@@ -400,3 +400,54 @@ export function fetchPublicRecap(shareToken: string): Promise<{ recap: PublicRec
     null
   );
 }
+
+export type PersonaStyle = 'concise_bullets' | 'balanced' | 'conversational' | 'star_behavioral';
+
+export interface CloudAiContext {
+  resumeText: string;
+  jobDescription: string;
+  targetRole: string | null;
+  companyName: string | null;
+  personaStyle: PersonaStyle;
+  customInstructions: string;
+  isEnabled: boolean;
+  updatedAt: string | null;
+  limits: {
+    maxResumeChars: number;
+    maxJobDescriptionChars: number;
+    maxCustomInstructionsChars: number;
+    unlimited: boolean;
+  };
+}
+
+export interface UpsertCloudAiContextPayload {
+  resumeText?: string;
+  jobDescription?: string;
+  targetRole?: string;
+  companyName?: string;
+  personaStyle?: PersonaStyle;
+  customInstructions?: string;
+  isEnabled?: boolean;
+}
+
+export function fetchCloudAiContext(accessToken: string): Promise<{ context: CloudAiContext }> {
+  return callBackendJson<{ context: CloudAiContext }>('/v1/dashboard/context', accessToken);
+}
+
+export function saveCloudAiContext(
+  accessToken: string,
+  payload: UpsertCloudAiContextPayload
+): Promise<{ context: CloudAiContext }> {
+  return callBackendJson<{ context: CloudAiContext }>('/v1/dashboard/context', accessToken, {
+    method: 'PUT',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function clearCloudAiContext(
+  accessToken: string
+): Promise<{ cleared: boolean; context: CloudAiContext }> {
+  return callBackendJson<{ cleared: boolean; context: CloudAiContext }>('/v1/dashboard/context', accessToken, {
+    method: 'DELETE',
+  });
+}
