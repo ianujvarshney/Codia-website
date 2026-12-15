@@ -458,6 +458,10 @@ export default function DashboardHistoryPage() {
               <Link href="/dashboard/sessions" className="text-xs font-mono text-[#DFD9FF] hover:text-[#968BFF]">
                 Sessions &amp; Recaps
               </Link>
+              <span className="text-[#A5A9C5]/40">·</span>
+              <Link href="/dashboard/context" className="text-xs font-mono text-[#DFD9FF] hover:text-[#968BFF]">
+                Resume &amp; JD
+              </Link>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#FEFEFF]">
               Questions & Activity History
