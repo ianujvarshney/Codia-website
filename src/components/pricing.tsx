@@ -31,65 +31,68 @@ interface PricingTier {
   features: { text: string; highlight?: boolean }[];
   ctaText: string;
   ctaHref: string;
+  footerNote: string;
   isExternal?: boolean;
 }
 
 const PRICING_TIERS: PricingTier[] = [
   {
-    id: 'desktop-client',
-    name: 'Codia Desktop Client',
-    tagline: 'Native Electron application',
+    id: 'free-trial',
+    name: 'Free Trial',
+    tagline: 'Try Managed Cloud AI with GitHub or Google sign-in',
     costLabel: '$0',
-    costSublabel: 'Explore on GitHub',
-    badge: 'Desktop Client',
+    costSublabel: '5 lifetime free questions included',
+    badge: 'Starter Trial',
     features: [
-      { text: 'Complete 4-window desktop HUD system', highlight: true },
-      { text: 'In-memory screen capture & multimodal routing' },
-      { text: 'Global keyboard shortcuts (Ctrl+Shift+S, Alt+A)' },
-      { text: 'Local candidate resume context parsing' },
+      { text: '5 Managed AI Q&A turns (Gemini or Claude)', highlight: true },
+      { text: 'Zero API key setup — powered by Codia Cloud' },
+      { text: '4-window desktop HUD + global hotkeys' },
       { text: 'OS window content protection integration' },
-      { text: 'Windows & macOS packaging configurations' },
+      { text: 'One-click GitHub & Google authentication' },
+      { text: 'Instant upgrade inside Settings > Account' },
     ],
-    ctaText: 'Explore on GitHub',
-    ctaHref: 'https://github.com/TechyCSR/Codia',
-    isExternal: true,
+    ctaText: 'Download Free App',
+    ctaHref: '/download',
+    footerNote: 'Sign-in required · No credit card needed',
   },
   {
-    id: 'cloud-providers',
-    name: 'Cloud AI Providers (BYOK)',
-    tagline: 'Direct model provider accounts',
-    costLabel: 'Pay-As-You-Go',
-    costSublabel: 'Billed directly by AI providers',
-    badge: 'Direct API Keys',
+    id: 'codia-pro',
+    name: 'Codia Pro',
+    tagline: 'Full interview & coding copilot for active job seekers',
+    costLabel: '$15',
+    costSublabel: 'per month · billed via Dodo Payments',
+    badge: 'Most Popular',
     isPopular: true,
     features: [
-      { text: 'User-configured API keys (Gemini, Claude)', highlight: true },
-      { text: 'Zero software markup on model tokens' },
-      { text: 'Select speed & intelligence tiers per session' },
-      { text: 'Direct client-to-provider encrypted HTTPS' },
-      { text: 'Optional Azure Cognitive Services Speech' },
-      { text: 'Full control over your cloud spending limits' },
+      { text: '500 Managed AI questions / month', highlight: true },
+      { text: 'Instant Screenshot OCR & code solving (Ctrl+Shift+S)', highlight: true },
+      { text: 'Live speech transcription & coaching (Ctrl+Space)' },
+      { text: 'Executive Meeting Recap on demand' },
+      { text: 'Candidate Resume Context (PDF / DOCX grounding)' },
+      { text: 'Switch freely between Gemini & Claude models' },
     ],
-    ctaText: 'Review Security Architecture',
-    ctaHref: '/security',
+    ctaText: 'Download & Upgrade in App',
+    ctaHref: '/download',
+    footerNote: 'Cancel or manage anytime in Dodo Billing Portal',
   },
   {
-    id: 'local-speech',
-    name: 'Local Speech Pipeline',
-    tagline: 'Optional local speech transcription',
-    costLabel: '$0 API Fees',
-    costSublabel: 'Runs on local GPU / CPU hardware',
-    badge: 'Local Compute',
+    id: 'codia-team',
+    name: 'Codia Team',
+    tagline: 'High-volume monthly capacity for intensive prep & teams',
+    costLabel: 'Team Plan',
+    costSublabel: 'monthly subscription · view live rate at checkout',
+    badge: 'High Volume',
     features: [
-      { text: 'Optional local whisper.cpp server (127.0.0.1:8178)', highlight: true },
-      { text: 'CUDA GPU acceleration with CPU fallback' },
-      { text: 'Audio transcription handled locally' },
-      { text: 'AI problem solutions use configured cloud models' },
-      { text: 'Requires separate local binary & model setup' },
-      { text: 'Built-in Windows Speech (SAPI) fallback' },
+      { text: '2,000 Managed AI questions / month', highlight: true },
+      { text: 'Every Pro capability unlocked (OCR, Voice, Recap, Resume)' },
+      { text: '4x monthly question quota across Gemini & Claude' },
+      { text: 'Priority cloud proxy routing & server quota ledger' },
+      { text: 'Self-serve invoice & subscription portal via Dodo' },
+      { text: 'Built for heavy daily interview & engineering sessions' },
     ],
-    ctaText: 'View Build Documentation',
+    ctaText: 'Download & Upgrade in App',
     ctaHref: '/download',
+    footerNote: 'Managed monthly billing · Cancel anytime in Dodo Portal',
   },
 ];
 
@@ -125,9 +128,9 @@ export function Pricing({ showHeader = false }: PricingProps) {
             transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="text-3xl sm:text-5xl font-extrabold text-[#FEFEFF] tracking-tight leading-[1.15]"
           >
-            Free Desktop Client.{' '}
+            Start Free.{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FEFEFF] via-[#968BFF] to-[#5F84FF]">
-              Direct Provider Pricing.
+              Upgrade When Ready.
             </span>
           </motion.h2>
 
@@ -138,7 +141,7 @@ export function Pricing({ showHeader = false }: PricingProps) {
             transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="mt-4 text-base sm:text-lg text-[#A5A9C5] leading-relaxed"
           >
-            Codia does not charge subscription fees or resell AI tokens at inflated markups. You supply your own API keys and pay model providers directly, or run local speech models at zero API cost.
+            Sign in inside Codia to get 5 free Managed AI questions with zero API key setup. Upgrade to Pro or Team for monthly quotas and full OCR, Voice, Recap, and Resume tools.
           </motion.p>
         </div>
       )}
@@ -228,7 +231,7 @@ export function Pricing({ showHeader = false }: PricingProps) {
                   </Link>
                 )}
                 <div className="mt-2.5 text-center text-[10px] text-[#7C809E] font-mono">
-                  Direct provider billing · No subscription fees
+                  {tier.footerNote}
                 </div>
               </div>
             </motion.div>
