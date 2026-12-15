@@ -11,6 +11,7 @@ import {
   CreditCard,
   Database,
   Download,
+  FolderKanban,
   Gift,
   History,
   Loader2,
@@ -230,6 +231,13 @@ export default function DashboardOverviewPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              href="/dashboard/sessions"
+              className="px-4 py-2.5 rounded-xl bg-[#0D0F1B] border border-[#968BFF]/30 text-xs font-mono font-semibold text-[#DFD9FF] hover:border-[#968BFF] inline-flex items-center gap-2"
+            >
+              <FolderKanban className="w-3.5 h-3.5 text-[#968BFF]" />
+              <span>Sessions &amp; Recaps</span>
+            </Link>
             <Link
               href="/dashboard/history"
               className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#968BFF] to-[#5F84FF] text-white text-xs font-mono font-bold inline-flex items-center gap-2 hover:brightness-110 transition-all"

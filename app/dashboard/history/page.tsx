@@ -124,6 +124,10 @@ export default function DashboardHistoryPage() {
   const [selectedFeatures, setSelectedFeatures] = useState<string[]>([]);
   const [providerFilter, setProviderFilter] = useState<'gemini' | 'claude' | ''>('');
   const [skillFilter, setSkillFilter] = useState<string>('');
+  const [sessionIdFilter, setSessionIdFilter] = useState<string>(() => {
+    if (typeof window === 'undefined') return '';
+    return new URLSearchParams(window.location.search).get('sessionId')?.trim() || '';
+  });
   const [starredOnly, setStarredOnly] = useState<boolean>(false);
   const [datePreset, setDatePreset] = useState<DatePreset>('all');
   const [customFrom, setCustomFrom] = useState<string>('');
@@ -155,10 +159,11 @@ export default function DashboardHistoryPage() {
     if (selectedFeatures.length > 0) count += 1;
     if (providerFilter) count += 1;
     if (skillFilter.trim()) count += 1;
+    if (sessionIdFilter.trim()) count += 1;
     if (starredOnly) count += 1;
     if (datePreset !== 'all') count += 1;
     return count;
-  }, [appliedQuery, selectedFeatures, providerFilter, skillFilter, starredOnly, datePreset]);
+  }, [appliedQuery, selectedFeatures, providerFilter, skillFilter, sessionIdFilter, starredOnly, datePreset]);
 
   const loadStorageHeader = useCallback(async () => {
     if (!accessToken) return;
@@ -180,6 +185,7 @@ export default function DashboardHistoryPage() {
         feature: selectedFeatures,
         provider: providerFilter,
         skill: skillFilter,
+        sessionId: sessionIdFilter,
         starred: starredOnly ? true : null,
         from: range.from,
         to: range.to,
@@ -206,6 +212,7 @@ export default function DashboardHistoryPage() {
     selectedFeatures,
     providerFilter,
     skillFilter,
+    sessionIdFilter,
     starredOnly,
     datePreset,
     customFrom,
@@ -278,6 +285,7 @@ export default function DashboardHistoryPage() {
     setSelectedFeatures([]);
     setProviderFilter('');
     setSkillFilter('');
+    setSessionIdFilter('');
     setStarredOnly(false);
     setDatePreset('all');
     setCustomFrom('');
@@ -438,13 +446,19 @@ export default function DashboardHistoryPage() {
         {/* Top Bar */}
         <div className="rounded-3xl bg-[#141727]/85 border border-[#968BFF]/25 p-6 sm:p-7 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-5 print:border-none print:bg-transparent">
           <div>
-            <Link
-              href="/dashboard"
-              className="inline-flex items-center gap-1.5 text-xs font-mono text-[#968BFF] hover:underline mb-2 print:hidden"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to Overview</span>
-            </Link>
+            <div className="flex items-center gap-3 mb-2 print:hidden">
+              <Link
+                href="/dashboard"
+                className="inline-flex items-center gap-1.5 text-xs font-mono text-[#968BFF] hover:underline"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>Overview</span>
+              </Link>
+              <span className="text-[#A5A9C5]/40">·</span>
+              <Link href="/dashboard/sessions" className="text-xs font-mono text-[#DFD9FF] hover:text-[#968BFF]">
+                Sessions &amp; Recaps
+              </Link>
+            </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#FEFEFF]">
               Questions & Activity History
             </h1>
