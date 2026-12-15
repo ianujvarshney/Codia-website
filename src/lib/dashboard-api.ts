@@ -37,6 +37,7 @@ export interface QuotaSummary {
 
 export interface HistoryItemSummary {
   requestId: string;
+  sessionId?: string | null;
   plan: 'free' | 'pro' | 'team';
   feature: string;
   mode: string;
@@ -106,7 +107,7 @@ export function formatBytes(bytes: number): string {
 
 async function callBackendJson<T>(
   path: string,
-  accessToken: string,
+  accessToken: string | null,
   init: RequestInit = {}
 ): Promise<T> {
   const baseUrl = getBackendBaseUrl();
@@ -119,7 +120,9 @@ async function callBackendJson<T>(
   }
 
   const headers = new Headers(init.headers);
-  headers.set('Authorization', `Bearer ${accessToken}`);
+  if (accessToken) {
+    headers.set('Authorization', `Bearer ${accessToken}`);
+  }
   if (init.body && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json');
   }
@@ -197,6 +200,7 @@ export interface HistoryListParams {
   provider?: 'gemini' | 'claude' | '';
   skill?: string;
   starred?: boolean | null;
+  sessionId?: string;
   from?: string;
   to?: string;
   sortBy?: HistorySortBy;
@@ -228,6 +232,7 @@ export function fetchHistoryList(
   if (params.provider) qs.set('provider', params.provider);
   if (params.skill && params.skill.trim()) qs.set('skill', params.skill.trim().toLowerCase());
   if (typeof params.starred === 'boolean') qs.set('starred', String(params.starred));
+  if (params.sessionId && params.sessionId.trim()) qs.set('sessionId', params.sessionId.trim());
   if (params.from) qs.set('from', params.from);
   if (params.to) qs.set('to', params.to);
   if (params.sortBy) qs.set('sortBy', params.sortBy);
@@ -289,5 +294,109 @@ export function clearAllHistoryItems(
     {
       method: 'DELETE',
     }
+  );
+}
+
+export interface SessionSummary {
+  id: string;
+  title: string;
+  skill: string | null;
+  questionCount: number;
+  hasSummary: boolean;
+  summaryMarkdown: string | null;
+  followUpEmail: string | null;
+  shareToken: string | null;
+  isShared: boolean;
+  startedAt: string;
+  lastActivityAt: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface SessionDetailResponse {
+  session: SessionSummary;
+  items: HistoryItemSummary[];
+}
+
+export interface PublicRecapSummary {
+  title: string;
+  skill: string | null;
+  questionCount: number;
+  summaryMarkdown: string | null;
+  followUpEmail: string | null;
+  startedAt: string;
+  lastActivityAt: string;
+}
+
+export function fetchSessionsList(
+  accessToken: string,
+  params: { q?: string; limit?: number; offset?: number } = {}
+): Promise<{ sessions: SessionSummary[]; total: number; limit: number; offset: number }> {
+  const qs = new URLSearchParams();
+  if (params.q && params.q.trim()) qs.set('q', params.q.trim());
+  if (typeof params.limit === 'number') qs.set('limit', String(params.limit));
+  if (typeof params.offset === 'number') qs.set('offset', String(params.offset));
+  const query = qs.toString();
+  return callBackendJson(query ? `/v1/dashboard/sessions?${query}` : '/v1/dashboard/sessions', accessToken);
+}
+
+export function fetchSessionDetail(
+  accessToken: string,
+  sessionId: string
+): Promise<SessionDetailResponse> {
+  return callBackendJson<SessionDetailResponse>(
+    `/v1/dashboard/sessions/${encodeURIComponent(sessionId)}`,
+    accessToken
+  );
+}
+
+export function updateSessionMeta(
+  accessToken: string,
+  sessionId: string,
+  payload: { title?: string; isShared?: boolean }
+): Promise<{ session: SessionSummary }> {
+  return callBackendJson<{ session: SessionSummary }>(
+    `/v1/dashboard/sessions/${encodeURIComponent(sessionId)}`,
+    accessToken,
+    {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    }
+  );
+}
+
+export function generateSessionRecap(
+  accessToken: string,
+  sessionId: string,
+  provider: 'gemini' | 'claude' = 'gemini'
+): Promise<{ session: SessionSummary; quota: QuotaSummary }> {
+  return callBackendJson<{ session: SessionSummary; quota: QuotaSummary }>(
+    `/v1/dashboard/sessions/${encodeURIComponent(sessionId)}/recap`,
+    accessToken,
+    {
+      method: 'POST',
+      body: JSON.stringify({ provider }),
+    }
+  );
+}
+
+export function deleteSession(
+  accessToken: string,
+  sessionId: string,
+  deleteItems = false
+): Promise<{ deleted: boolean; sessionId: string; deletedItemsCount: number; reclaimedBytes: number }> {
+  return callBackendJson(
+    `/v1/dashboard/sessions/${encodeURIComponent(sessionId)}?deleteItems=${deleteItems ? 'true' : 'false'}`,
+    accessToken,
+    {
+      method: 'DELETE',
+    }
+  );
+}
+
+export function fetchPublicRecap(shareToken: string): Promise<{ recap: PublicRecapSummary }> {
+  return callBackendJson<{ recap: PublicRecapSummary }>(
+    `/v1/public/recaps/${encodeURIComponent(shareToken)}`,
+    null
   );
 }
