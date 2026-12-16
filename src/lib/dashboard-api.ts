@@ -405,6 +405,7 @@ export type PersonaStyle = 'concise_bullets' | 'balanced' | 'conversational' | '
 
 export interface CloudAiContext {
   resumeText: string;
+  resumeFileName: string | null;
   jobDescription: string;
   targetRole: string | null;
   companyName: string | null;
@@ -422,6 +423,7 @@ export interface CloudAiContext {
 
 export interface UpsertCloudAiContextPayload {
   resumeText?: string;
+  resumeFileName?: string | null;
   jobDescription?: string;
   targetRole?: string;
   companyName?: string;
@@ -430,8 +432,26 @@ export interface UpsertCloudAiContextPayload {
   isEnabled?: boolean;
 }
 
+export interface ExtractResumeResponse {
+  fileName: string;
+  fileSize: number;
+  characterCount: number;
+  truncated: boolean;
+  resumeText: string;
+}
+
 export function fetchCloudAiContext(accessToken: string): Promise<{ context: CloudAiContext }> {
   return callBackendJson<{ context: CloudAiContext }>('/v1/dashboard/context', accessToken);
+}
+
+export function extractResumeTextFromFile(
+  accessToken: string,
+  payload: { fileName: string; mimeType: string; dataBase64: string }
+): Promise<ExtractResumeResponse> {
+  return callBackendJson<ExtractResumeResponse>('/v1/dashboard/context/extract-resume', accessToken, {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
 }
 
 export function saveCloudAiContext(
