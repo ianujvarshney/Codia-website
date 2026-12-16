@@ -8,6 +8,7 @@ import {
   ArrowLeft,
   Briefcase,
   CheckCircle2,
+  Download,
   FileText,
   Loader2,
   Save,
@@ -23,6 +24,7 @@ import {
   clearCloudAiContext,
   type CloudAiContext,
   DashboardApiError,
+  downloadSavedResume,
   extractResumeTextFromFile,
   fetchCloudAiContext,
   fetchDashboardOverview,
@@ -78,6 +80,7 @@ export default function DashboardContextPage() {
   const [saving, setSaving] = useState<boolean>(false);
   const [clearing, setClearing] = useState<boolean>(false);
   const [extractingFile, setExtractingFile] = useState<boolean>(false);
+  const [downloadingResume, setDownloadingResume] = useState<boolean>(false);
   const [hasProResumeFeature, setHasProResumeFeature] = useState<boolean>(false);
   const [errorBanner, setErrorBanner] = useState<string | null>(null);
   const [successBanner, setSuccessBanner] = useState<string | null>(null);
@@ -213,6 +216,27 @@ export default function DashboardContextPage() {
     }
   }
 
+  async function handleDownloadSavedResume() {
+    if (!accessToken) return;
+    setDownloadingResume(true);
+    setErrorBanner(null);
+    try {
+      const { blob, fileName } = await downloadSavedResume(accessToken);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (err: unknown) {
+      setErrorBanner(err instanceof Error ? err.message : 'Unable to download saved resume.');
+    } finally {
+      setDownloadingResume(false);
+    }
+  }
+
   async function handleResumeFileImport(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     e.target.value = '';
@@ -244,13 +268,23 @@ export default function DashboardContextPage() {
       setResumeText(extracted.resumeText);
       setResumeFileName(extracted.fileName);
 
+      // Retain original binary (up to 5MB) so user can re-download the exact PDF/DOCX on website
+      const canStoreBinary = file.size <= 5 * 1024 * 1024;
       const saved = await saveCloudAiContext(accessToken, {
         resumeText: extracted.resumeText,
         resumeFileName: extracted.fileName,
+        ...(canStoreBinary
+          ? {
+              resumeMimeType: file.type || (extracted.fileName.toLowerCase().endsWith('.pdf') ? 'application/pdf' : 'application/octet-stream'),
+              resumeFileBase64: dataBase64,
+            }
+          : {}),
       });
       setUpdatedAt(saved.context.updatedAt || null);
       setSuccessBanner(
-        `Uploaded "${extracted.fileName}" (${extracted.characterCount.toLocaleString()} chars) and extracted text below.`
+        canStoreBinary
+          ? `Uploaded "${extracted.fileName}" (${extracted.characterCount.toLocaleString()} chars). Original file saved & extracted text shown below.`
+          : `Uploaded "${extracted.fileName}" (${extracted.characterCount.toLocaleString()} chars) and extracted text below (file >5MB stored as text).`
       );
     } catch (err: unknown) {
       setErrorBanner(err instanceof Error ? err.message : 'Could not extract text from this file.');
@@ -481,15 +515,30 @@ export default function DashboardContextPage() {
                       </p>
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    disabled={saving || extractingFile}
-                    onClick={handleRemoveResumeOnly}
-                    className="px-2.5 py-1 rounded-lg bg-red-500/10 border border-red-500/30 text-[11px] font-mono text-red-300 hover:bg-red-500/20 inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
-                  >
-                    <Trash2 className="w-3 h-3" />
-                    <span>Remove Resume</span>
-                  </button>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      disabled={saving || extractingFile || downloadingResume}
+                      onClick={handleDownloadSavedResume}
+                      className="px-2.5 py-1 rounded-lg bg-[#968BFF]/15 border border-[#968BFF]/35 text-[11px] font-mono text-[#DFD9FF] hover:bg-[#968BFF]/25 inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                    >
+                      {downloadingResume ? (
+                        <Loader2 className="w-3 h-3 animate-spin" />
+                      ) : (
+                        <Download className="w-3 h-3" />
+                      )}
+                      <span>{downloadingResume ? 'Downloading...' : 'Download'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={saving || extractingFile || downloadingResume}
+                      onClick={handleRemoveResumeOnly}
+                      className="px-2.5 py-1 rounded-lg bg-red-500/10 border border-red-500/30 text-[11px] font-mono text-red-300 hover:bg-red-500/20 inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                    >
+                      <Trash2 className="w-3 h-3" />
+                      <span>Remove Resume</span>
+                    </button>
+                  </div>
                 </div>
               )}
 

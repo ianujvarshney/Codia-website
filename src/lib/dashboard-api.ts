@@ -406,6 +406,8 @@ export type PersonaStyle = 'concise_bullets' | 'balanced' | 'conversational' | '
 export interface CloudAiContext {
   resumeText: string;
   resumeFileName: string | null;
+  resumeMimeType: string | null;
+  hasDownloadableFile: boolean;
   jobDescription: string;
   targetRole: string | null;
   companyName: string | null;
@@ -424,6 +426,8 @@ export interface CloudAiContext {
 export interface UpsertCloudAiContextPayload {
   resumeText?: string;
   resumeFileName?: string | null;
+  resumeMimeType?: string | null;
+  resumeFileBase64?: string | null;
   jobDescription?: string;
   targetRole?: string;
   companyName?: string;
@@ -452,6 +456,38 @@ export function extractResumeTextFromFile(
     method: 'POST',
     body: JSON.stringify(payload),
   });
+}
+
+export async function downloadSavedResume(
+  accessToken: string
+): Promise<{ blob: Blob; fileName: string }> {
+  const baseUrl = getBackendBaseUrl();
+  if (!baseUrl) {
+    throw new DashboardApiError(
+      'BACKEND_NOT_CONFIGURED',
+      'NEXT_PUBLIC_CODIA_BACKEND_URL is not configured for this environment.',
+      503
+    );
+  }
+  const res = await fetch(`${baseUrl}/v1/dashboard/context/download-resume`, {
+    method: 'GET',
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+    },
+  });
+  if (!res.ok) {
+    const errPayload = await res.json().catch(() => null);
+    throw new DashboardApiError(
+      errPayload?.error?.code || 'DOWNLOAD_FAILED',
+      errPayload?.error?.message || `Unable to download resume (${res.status}).`,
+      res.status
+    );
+  }
+  const disposition = res.headers.get('content-disposition') || '';
+  const match = disposition.match(/filename="?([^"]+)"?/i);
+  const fileName = match?.[1]?.trim() || 'codia-resume.pdf';
+  const blob = await res.blob();
+  return { blob, fileName };
 }
 
 export function saveCloudAiContext(
