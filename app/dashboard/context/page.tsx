@@ -8,6 +8,7 @@ import {
   ArrowLeft,
   Briefcase,
   CheckCircle2,
+  Download,
   FileText,
   Loader2,
   Save,
@@ -23,6 +24,8 @@ import {
   clearCloudAiContext,
   type CloudAiContext,
   DashboardApiError,
+  downloadSavedResume,
+  extractResumeTextFromFile,
   fetchCloudAiContext,
   fetchDashboardOverview,
   type PersonaStyle,
@@ -76,6 +79,8 @@ export default function DashboardContextPage() {
   const [loadingData, setLoadingData] = useState<boolean>(true);
   const [saving, setSaving] = useState<boolean>(false);
   const [clearing, setClearing] = useState<boolean>(false);
+  const [extractingFile, setExtractingFile] = useState<boolean>(false);
+  const [downloadingResume, setDownloadingResume] = useState<boolean>(false);
   const [hasProResumeFeature, setHasProResumeFeature] = useState<boolean>(false);
   const [errorBanner, setErrorBanner] = useState<string | null>(null);
   const [successBanner, setSuccessBanner] = useState<string | null>(null);
@@ -92,6 +97,7 @@ export default function DashboardContextPage() {
   const [companyName, setCompanyName] = useState<string>('');
   const [personaStyle, setPersonaStyle] = useState<PersonaStyle>('balanced');
   const [resumeText, setResumeText] = useState<string>('');
+  const [resumeFileName, setResumeFileName] = useState<string | null>(null);
   const [jobDescription, setJobDescription] = useState<string>('');
   const [customInstructions, setCustomInstructions] = useState<string>('');
   const [isEnabled, setIsEnabled] = useState<boolean>(true);
@@ -101,6 +107,7 @@ export default function DashboardContextPage() {
     setCompanyName(ctx.companyName || '');
     setPersonaStyle(ctx.personaStyle || 'balanced');
     setResumeText(ctx.resumeText || '');
+    setResumeFileName(ctx.resumeFileName || null);
     setJobDescription(ctx.jobDescription || '');
     setCustomInstructions(ctx.customInstructions || '');
     setIsEnabled(ctx.isEnabled !== false);
@@ -154,6 +161,7 @@ export default function DashboardContextPage() {
         companyName,
         personaStyle,
         resumeText,
+        resumeFileName: resumeText.trim() ? (resumeFileName || 'Manual Entry') : '',
         jobDescription,
         customInstructions,
         isEnabled,
@@ -187,16 +195,102 @@ export default function DashboardContextPage() {
     }
   }
 
-  function handleResumeFileImport(e: React.ChangeEvent<HTMLInputElement>) {
+  async function handleRemoveResumeOnly() {
+    if (!accessToken) return;
+    setSaving(true);
+    setErrorBanner(null);
+    setSuccessBanner(null);
+    try {
+      const res = await saveCloudAiContext(accessToken, {
+        resumeText: '',
+        resumeFileName: '',
+      });
+      setResumeText(res.context.resumeText || '');
+      setResumeFileName(res.context.resumeFileName || null);
+      setUpdatedAt(res.context.updatedAt || null);
+      setSuccessBanner('Attached resume removed from Cloud and Desktop sync.');
+    } catch (err: unknown) {
+      setErrorBanner(err instanceof Error ? err.message : 'Failed to remove resume.');
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function handleDownloadSavedResume() {
+    if (!accessToken) return;
+    setDownloadingResume(true);
+    setErrorBanner(null);
+    try {
+      const { blob, fileName } = await downloadSavedResume(accessToken);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (err: unknown) {
+      setErrorBanner(err instanceof Error ? err.message : 'Unable to download saved resume.');
+    } finally {
+      setDownloadingResume(false);
+    }
+  }
+
+  async function handleResumeFileImport(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const text = typeof reader.result === 'string' ? reader.result : '';
-      setResumeText(text.slice(0, limits.maxResumeChars));
-    };
-    reader.readAsText(file);
     e.target.value = '';
+    if (!file || !accessToken) return;
+
+    if (file.size > 10 * 1024 * 1024) {
+      setErrorBanner('File is larger than 10MB. Please upload a smaller PDF, DOCX, TXT, or MD file.');
+      return;
+    }
+
+    setExtractingFile(true);
+    setErrorBanner(null);
+    setSuccessBanner(null);
+
+    try {
+      const dataBase64 = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
+        reader.onerror = () => reject(new Error('Could not read the selected file.'));
+        reader.readAsDataURL(file);
+      });
+
+      const extracted = await extractResumeTextFromFile(accessToken, {
+        fileName: file.name,
+        mimeType: file.type || '',
+        dataBase64,
+      });
+
+      setResumeText(extracted.resumeText);
+      setResumeFileName(extracted.fileName);
+
+      // Retain original binary (up to 5MB) so user can re-download the exact PDF/DOCX on website
+      const canStoreBinary = file.size <= 5 * 1024 * 1024;
+      const saved = await saveCloudAiContext(accessToken, {
+        resumeText: extracted.resumeText,
+        resumeFileName: extracted.fileName,
+        ...(canStoreBinary
+          ? {
+              resumeMimeType: file.type || (extracted.fileName.toLowerCase().endsWith('.pdf') ? 'application/pdf' : 'application/octet-stream'),
+              resumeFileBase64: dataBase64,
+            }
+          : {}),
+      });
+      setUpdatedAt(saved.context.updatedAt || null);
+      setSuccessBanner(
+        canStoreBinary
+          ? `Uploaded "${extracted.fileName}" (${extracted.characterCount.toLocaleString()} chars). Original file saved & extracted text shown below.`
+          : `Uploaded "${extracted.fileName}" (${extracted.characterCount.toLocaleString()} chars) and extracted text below (file >5MB stored as text).`
+      );
+    } catch (err: unknown) {
+      setErrorBanner(err instanceof Error ? err.message : 'Could not extract text from this file.');
+    } finally {
+      setExtractingFile(false);
+    }
   }
 
   if (authLoading || (!session && configured)) {
@@ -379,7 +473,7 @@ export default function DashboardContextPage() {
               </div>
             </section>
 
-            {/* Resume Text + Local TXT/MD Import */}
+            {/* Resume Text + Local PDF/DOCX/TXT/MD Upload */}
             <section className="rounded-3xl bg-[#141727]/85 border border-[#968BFF]/20 p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
@@ -387,12 +481,17 @@ export default function DashboardContextPage() {
                   <h2 className="text-base font-bold text-[#FEFEFF]">Resume / Experience Summary</h2>
                 </div>
                 <div className="flex items-center gap-3">
-                  <label className="px-3 py-1.5 rounded-xl bg-[#0D0F1B] border border-[#968BFF]/30 text-xs font-mono text-[#DFD9FF] hover:border-[#968BFF] inline-flex items-center gap-1.5 cursor-pointer">
-                    <Upload className="w-3.5 h-3.5 text-[#968BFF]" />
-                    <span>Import .txt / .md</span>
+                  <label className={`px-3 py-1.5 rounded-xl bg-[#0D0F1B] border border-[#968BFF]/30 text-xs font-mono text-[#DFD9FF] hover:border-[#968BFF] inline-flex items-center gap-1.5 ${extractingFile ? 'opacity-60 pointer-events-none' : 'cursor-pointer'}`}>
+                    {extractingFile ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#968BFF]" />
+                    ) : (
+                      <Upload className="w-3.5 h-3.5 text-[#968BFF]" />
+                    )}
+                    <span>{extractingFile ? 'Extracting...' : 'Import PDF / DOCX / TXT / MD'}</span>
                     <input
                       type="file"
-                      accept=".txt,.md,text/plain,text/markdown"
+                      disabled={extractingFile}
+                      accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown"
                       onChange={handleResumeFileImport}
                       className="hidden"
                     />
@@ -402,12 +501,53 @@ export default function DashboardContextPage() {
                   </span>
                 </div>
               </div>
+
+              {(resumeFileName || resumeText.trim().length > 0) && (
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#0D0F1B]/90 border border-emerald-500/30 px-4 py-2.5">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <FileText className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <div className="min-w-0">
+                      <p className="text-xs font-mono font-semibold text-emerald-200 truncate">
+                        {resumeFileName || 'Manual Resume Text'}
+                      </p>
+                      <p className="text-[11px] text-[#A5A9C5]">
+                        Extracted text is shown below — edit anytime or upload another PDF to replace
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      disabled={saving || extractingFile || downloadingResume}
+                      onClick={handleDownloadSavedResume}
+                      className="px-2.5 py-1 rounded-lg bg-[#968BFF]/15 border border-[#968BFF]/35 text-[11px] font-mono text-[#DFD9FF] hover:bg-[#968BFF]/25 inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                    >
+                      {downloadingResume ? (
+                        <Loader2 className="w-3 h-3 animate-spin" />
+                      ) : (
+                        <Download className="w-3 h-3" />
+                      )}
+                      <span>{downloadingResume ? 'Downloading...' : 'Download'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={saving || extractingFile || downloadingResume}
+                      onClick={handleRemoveResumeOnly}
+                      className="px-2.5 py-1 rounded-lg bg-red-500/10 border border-red-500/30 text-[11px] font-mono text-red-300 hover:bg-red-500/20 inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                    >
+                      <Trash2 className="w-3 h-3" />
+                      <span>Remove Resume</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+
               <textarea
-                rows={7}
+                rows={9}
                 maxLength={limits.maxResumeChars}
                 value={resumeText}
                 onChange={(e) => setResumeText(e.target.value)}
-                placeholder="Paste your resume highlights, key projects, metrics, and tech stack..."
+                placeholder="Import a PDF/DOCX/TXT/MD resume above or paste your resume highlights, key projects, metrics, and tech stack..."
                 className="w-full rounded-2xl bg-[#0D0F1B] border border-[#968BFF]/25 p-4 text-sm text-[#FEFEFF] placeholder:text-[#A5A9C5]/50 focus:outline-none focus:border-[#968BFF] leading-relaxed"
               />
             </section>
