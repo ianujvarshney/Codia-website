@@ -13,11 +13,8 @@ import {
   Lock,
   Apple,
   Monitor,
-  Terminal,
   Sparkles,
   ArrowRight,
-  ExternalLink,
-  Github,
   Clock,
   Info,
 } from 'lucide-react';
@@ -36,11 +33,7 @@ interface OSInfo {
   icon: React.ComponentType<{ className?: string }>;
 }
 
-const WINDOWS_INSTALLER_URL =
-  (process.env.NEXT_PUBLIC_WINDOWS_DOWNLOAD_URL || '').trim() ||
-  'https://github.com/ianujvarshney/Codia/releases/download/v1.0.0/Codia-Setup-1.0.0.exe';
-
-const CODIA_REPO_URL = 'https://github.com/ianujvarshney/Codia';
+const WINDOWS_INSTALLER_URL = '/api/download/windows';
 
 const OS_DATA: Record<SupportedOS, OSInfo> = {
   windows: {
@@ -158,8 +151,8 @@ export default function DownloadPage() {
               className="mt-4 text-base sm:text-lg text-[#A5A9C5] leading-relaxed max-w-xl mx-auto"
             >
               {activeOsInfo.releaseAvailable
-                ? 'Install Codia on Windows 10/11 in seconds. Sign in with your GitHub or Google account inside the app to get 5 free trial questions and sync with your web dashboard.'
-                : 'Pre-built macOS .dmg binaries are currently undergoing notarization and packaging. Clone and run the Electron client locally today.'}
+                ? 'Install Codia on Windows 10/11 in seconds. Sign in inside the app with your GitHub or Google account to start with 5 free trial questions or upgrade to Pro/Team.'
+                : 'Pre-built macOS .dmg installers are currently in packaging and notarization. Windows 10/11 is available now.'}
             </motion.p>
 
             {/* Quick Pills */}
@@ -169,7 +162,7 @@ export default function DownloadPage() {
               transition={{ duration: 0.65, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="mt-6 flex flex-wrap items-center justify-center gap-2"
             >
-              {['Native Electron 28', 'Windows 10/11 & macOS 12+', 'Node.js 18+ Local Build', 'Zero Cloud Telemetry'].map((tag) => (
+              {['Windows 10 / 11 (64-bit)', 'Screen-Share Protected', 'Cloud Synced History', 'Signed Entitlements'].map((tag) => (
                 <span
                   key={tag}
                   className="px-3.5 py-1 rounded-full text-xs font-mono bg-[#141727]/80 border border-[#968BFF]/20 text-[#DFD9FF] shadow-sm"
@@ -252,22 +245,17 @@ export default function DownloadPage() {
               </div>
 
               <div className="flex flex-col sm:flex-row gap-3">
-                <a
-                  href={CODIA_REPO_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/pricing"
                   className="bg-[#0D0F1B] border border-[#968BFF]/25 hover:border-[#968BFF] text-[#DFD9FF] hover:text-[#FEFEFF] px-5 py-3.5 rounded-xl font-semibold text-xs shadow-sm active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
                 >
-                  <Github className="w-4 h-4 text-[#968BFF]" />
-                  <span>View Repository</span>
-                  <ExternalLink className="w-3.5 h-3.5 text-[#A5A9C5]" />
-                </a>
+                  <Sparkles className="w-4 h-4 text-[#968BFF]" />
+                  <span>View Plans</span>
+                </Link>
 
                 {activeOsInfo.releaseAvailable && activeOsInfo.downloadUrl ? (
                   <a
                     href={activeOsInfo.downloadUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#968BFF] to-[#5F84FF] text-white font-bold text-xs shadow-[0_4px_20px_-2px_rgba(150,139,255,0.45)] hover:brightness-110 transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
                   >
                     <Download className="w-4 h-4" />
@@ -292,14 +280,14 @@ export default function DownloadPage() {
               <p className="leading-relaxed">
                 {activeOsInfo.releaseAvailable
                   ? 'Run Codia-Setup-1.0.0.exe to install Codia with Desktop & Start Menu shortcuts. If Windows SmartScreen prompts on first launch, click "More info" -> "Run anyway". Sign in inside the app with the same GitHub or Google account you use on this dashboard.'
-                  : 'Compiled macOS .dmg builds require Apple notarization and are coming soon. You can inspect or run the full source client locally from the GitHub repository.'}
+                  : 'macOS installers require Apple notarization and are coming soon. Download the Windows 10/11 installer in the meantime or check Plans & Pricing.'}
               </p>
             </div>
 
-            {/* Local Build Steps */}
+            {/* Quick Start Setup */}
             <div className="pt-6">
               <span className="text-xs uppercase tracking-wider text-[#968BFF] font-bold block mb-4 font-mono">
-                Run From Source (Requires Node.js 18+):
+                Quick Setup (3 Steps):
               </span>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -308,11 +296,11 @@ export default function DownloadPage() {
                     <span className="w-5 h-5 rounded-full bg-[#968BFF]/20 text-[#968BFF] flex items-center justify-center text-[11px] font-mono font-bold">
                       1
                     </span>
-                    <span>Clone Repository</span>
+                    <span>Download Installer</span>
                   </div>
-                  <pre className="text-[11px] text-[#DFD9FF] font-mono mt-2 p-2 rounded-xl bg-[#070913] border border-[#968BFF]/20 overflow-x-auto">
-                    git clone https://github.com/ianujvarshney/Codia.git
-                  </pre>
+                  <p className="text-[11px] text-[#A5A9C5] mt-2 leading-relaxed">
+                    Download <span className="text-[#DFD9FF] font-mono">Codia-Setup-1.0.0.exe</span> for Windows 10 / 11 (64-bit).
+                  </p>
                 </div>
 
                 <div className="p-3.5 rounded-2xl bg-[#0D0F1B] border border-[#968BFF]/15 text-xs shadow-sm">
@@ -320,11 +308,11 @@ export default function DownloadPage() {
                     <span className="w-5 h-5 rounded-full bg-[#968BFF]/20 text-[#968BFF] flex items-center justify-center text-[11px] font-mono font-bold">
                       2
                     </span>
-                    <span>Install Dependencies</span>
+                    <span>Install &amp; Launch</span>
                   </div>
-                  <pre className="text-[11px] text-[#DFD9FF] font-mono mt-2 p-2 rounded-xl bg-[#070913] border border-[#968BFF]/20 overflow-x-auto">
-                    npm install
-                  </pre>
+                  <p className="text-[11px] text-[#A5A9C5] mt-2 leading-relaxed">
+                    Run the installer to create Desktop &amp; Start Menu shortcuts and launch the HUD.
+                  </p>
                 </div>
 
                 <div className="p-3.5 rounded-2xl bg-[#0D0F1B] border border-[#968BFF]/15 text-xs shadow-sm">
@@ -332,11 +320,11 @@ export default function DownloadPage() {
                     <span className="w-5 h-5 rounded-full bg-[#968BFF]/20 text-[#968BFF] flex items-center justify-center text-[11px] font-mono font-bold">
                       3
                     </span>
-                    <span>Launch Application</span>
+                    <span>Sign In &amp; Start</span>
                   </div>
-                  <pre className="text-[11px] text-[#DFD9FF] font-mono mt-2 p-2 rounded-xl bg-[#070913] border border-[#968BFF]/20 overflow-x-auto">
-                    npm start
-                  </pre>
+                  <p className="text-[11px] text-[#A5A9C5] mt-2 leading-relaxed">
+                    Sign in with Google or GitHub inside Codia to start with 5 trial questions or upgrade to Pro.
+                  </p>
                 </div>
               </div>
             </div>

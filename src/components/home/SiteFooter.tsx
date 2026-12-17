@@ -3,7 +3,6 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Github } from 'lucide-react';
 
 export function SiteFooter() {
   const currentYear = new Date().getFullYear();
@@ -41,19 +40,7 @@ export function SiteFooter() {
             </p>
             <div className="flex items-center gap-2 text-[11px] font-mono text-[#A5A9C5]">
               <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              <span>Electron Client · Active</span>
-            </div>
-            <div className="pt-2">
-              <a
-                href="https://github.com/TechyCSR/Codia"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#141727] border border-[#968BFF]/20 text-xs font-mono text-[#DFD9FF] hover:text-[#FEFEFF] hover:border-[#968BFF]/50 transition-colors focus:outline-none focus:ring-2 focus:ring-[#968BFF]/50 shadow-sm"
-              >
-                <Github className="w-3.5 h-3.5 text-[#968BFF]" />
-                <span>GitHub Repository</span>
-                <ArrowUpRight className="w-3 h-3 text-[#A5A9C5]" />
-              </a>
+              <span>Desktop Copilot · Windows Release</span>
             </div>
           </div>
 

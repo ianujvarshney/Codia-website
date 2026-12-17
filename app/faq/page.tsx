@@ -12,7 +12,6 @@ import {
   ArrowRight,
   Keyboard,
   ShieldCheck,
-  Github,
 } from 'lucide-react';
 
 export default function FaqPage() {
@@ -89,27 +88,25 @@ export default function FaqPage() {
             className="mt-16 p-8 rounded-3xl bg-[#141727]/90 border border-[#968BFF]/20 shadow-2xl max-w-4xl mx-auto text-center"
           >
             <h3 className="text-xl sm:text-2xl font-bold text-[#FEFEFF]">
-              Have a Question Not Listed Here?
+              Ready to Get Started with Codia?
             </h3>
             <p className="text-xs sm:text-sm text-[#A5A9C5] mt-2 max-w-md mx-auto leading-relaxed">
-              Explore the open repository to ask technical questions, submit issues, or contribute to desktop client development.
+              Install the Windows desktop app, sign in with your account, and review plans for higher monthly quotas.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
-              <a
-                href="https://github.com/TechyCSR/Codia/issues"
-                target="_blank"
-                rel="noreferrer"
+              <Link
+                href="/pricing"
                 className="px-5 py-2.5 rounded-xl text-xs font-bold font-mono transition-all flex items-center gap-1.5 bg-[#0D0F1B] border border-[#968BFF]/25 hover:border-[#968BFF] text-[#DFD9FF] hover:text-[#FEFEFF]"
               >
-                <Github className="w-3.5 h-3.5 text-[#968BFF]" />
-                <span>GitHub Issues & Discussions</span>
-              </a>
+                <ShieldCheck className="w-3.5 h-3.5 text-[#968BFF]" />
+                <span>View Pricing &amp; Plans</span>
+              </Link>
               <Link
                 href="/download"
                 className="px-5 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 bg-gradient-to-r from-[#968BFF] to-[#5F84FF] text-white shadow-[0_4px_20px_-2px_rgba(150,139,255,0.45)] hover:shadow-[0_6px_25px_-2px_rgba(150,139,255,0.65)] hover:brightness-110 active:scale-95 cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>View Release Status</span>
+                <span>Download Codia</span>
               </Link>
             </div>
           </motion.section>
