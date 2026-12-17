@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ShieldCheck, Lock, AlertTriangle, EyeOff, Terminal, HardDrive } from 'lucide-react';
 
@@ -127,17 +128,15 @@ export function PrivacyAndProtection() {
               <EyeOff className="w-4 h-4" />
             </div>
             <span className="text-[#A5A9C5]">
-              Need to verify window affinity on your exact OS build? You can review our window initialization code directly in the open repository.
+              Want full details on OS window display affinity, encrypted local storage, and data privacy?
             </span>
           </div>
-          <a
-            href="https://github.com/TechyCSR/Codia"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/security"
             className="text-[#968BFF] hover:underline font-mono text-xs whitespace-nowrap font-medium"
           >
-            Review Source Code →
-          </a>
+            Security Architecture →
+          </Link>
         </motion.div>
       </div>
     </section>

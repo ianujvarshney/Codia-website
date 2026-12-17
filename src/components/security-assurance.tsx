@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import {
   ShieldCheck,
@@ -15,7 +16,6 @@ import {
   CheckCircle2,
   ChevronRight,
   Sparkles,
-  ExternalLink,
 } from 'lucide-react';
 
 interface SecurityPillar {
@@ -163,23 +163,21 @@ export function SecurityAssurance({ showHeader = false }: SecurityAssuranceProps
           </div>
           <div>
             <h4 className="text-sm font-bold text-[#FEFEFF]">
-              Open Verification of IPC & Process Handlers
+              Signed Entitlements &amp; OS-Level Isolation
             </h4>
             <p className="text-xs text-[#A5A9C5] mt-0.5">
-              Review desktopCapturer buffer lifecycles, speech service sockets, and window affinity logic directly in the codebase.
+              Strict Electron IPC sender validation, Ed25519 signed account licensing, and native screen-capture exclusion built in.
             </p>
           </div>
         </div>
 
-        <a
-          href="https://github.com/TechyCSR/Codia"
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          href="/pricing"
           className="bg-[#0D0F1B] border border-[#968BFF]/25 hover:border-[#968BFF] text-[#DFD9FF] hover:text-[#FEFEFF] px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all shrink-0 cursor-pointer shadow-sm"
         >
-          <span>Inspect Source Code</span>
-          <ExternalLink className="w-3.5 h-3.5 text-[#A5A9C5]" />
-        </a>
+          <span>View Plans</span>
+          <ChevronRight className="w-3.5 h-3.5 text-[#A5A9C5]" />
+        </Link>
       </motion.div>
     </section>
   );
