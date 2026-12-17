@@ -30,16 +30,28 @@ interface OSInfo {
   targetFormat: string;
   arch: string;
   primaryShortcut: string;
+  releaseAvailable: boolean;
+  downloadUrl?: string;
+  versionLabel: string;
   icon: React.ComponentType<{ className?: string }>;
 }
+
+const WINDOWS_INSTALLER_URL =
+  (process.env.NEXT_PUBLIC_WINDOWS_DOWNLOAD_URL || '').trim() ||
+  'https://github.com/ianujvarshney/Codia/releases/download/v1.0.0/Codia-Setup-1.0.0.exe';
+
+const CODIA_REPO_URL = 'https://github.com/ianujvarshney/Codia';
 
 const OS_DATA: Record<SupportedOS, OSInfo> = {
   windows: {
     name: 'Windows',
     label: 'Windows 10 / 11 (64-bit)',
-    targetFormat: 'NSIS Installer / Portable EXE',
+    targetFormat: 'NSIS Installer (.exe)',
     arch: 'x86_64',
     primaryShortcut: 'Ctrl + Space',
+    releaseAvailable: true,
+    downloadUrl: WINDOWS_INSTALLER_URL,
+    versionLabel: 'v1.0.0 Available',
     icon: Monitor,
   },
   'mac-arm': {
@@ -48,6 +60,8 @@ const OS_DATA: Record<SupportedOS, OSInfo> = {
     targetFormat: 'Apple Disk Image (.dmg)',
     arch: 'arm64',
     primaryShortcut: 'Cmd + Space',
+    releaseAvailable: false,
+    versionLabel: 'Coming Soon',
     icon: Apple,
   },
   'mac-intel': {
@@ -56,6 +70,8 @@ const OS_DATA: Record<SupportedOS, OSInfo> = {
     targetFormat: 'Apple Disk Image (.dmg)',
     arch: 'x86_64',
     primaryShortcut: 'Cmd + Space',
+    releaseAvailable: false,
+    versionLabel: 'Coming Soon',
     icon: Apple,
   },
 };
@@ -110,9 +126,17 @@ export default function DownloadPage() {
               transition={{ duration: 0.5, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#141727] border border-[#968BFF]/25 text-xs font-mono text-[#968BFF] uppercase tracking-wider mb-4 shadow-sm font-semibold"
             >
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <Clock className="w-3.5 h-3.5 text-amber-400" />
-              <span>Official Release Validation in Progress</span>
+              <span className={`w-2 h-2 rounded-full animate-pulse ${activeOsInfo.releaseAvailable ? 'bg-emerald-400' : 'bg-amber-400'}`} />
+              {activeOsInfo.releaseAvailable ? (
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+              ) : (
+                <Clock className="w-3.5 h-3.5 text-amber-400" />
+              )}
+              <span>
+                {activeOsInfo.releaseAvailable
+                  ? 'Official v1.0.0 Windows Installer Live'
+                  : 'macOS Binary Packaging In Progress'}
+              </span>
             </motion.div>
 
             <motion.h1
@@ -133,7 +157,9 @@ export default function DownloadPage() {
               transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
               className="mt-4 text-base sm:text-lg text-[#A5A9C5] leading-relaxed max-w-xl mx-auto"
             >
-              Pre-built standalone desktop binaries are currently undergoing packaging and validation. You can inspect the source code or build the Electron client locally today.
+              {activeOsInfo.releaseAvailable
+                ? 'Install Codia on Windows 10/11 in seconds. Sign in with your GitHub or Google account inside the app to get 5 free trial questions and sync with your web dashboard.'
+                : 'Pre-built macOS .dmg binaries are currently undergoing notarization and packaging. Clone and run the Electron client locally today.'}
             </motion.p>
 
             {/* Quick Pills */}
@@ -207,8 +233,14 @@ export default function DownloadPage() {
                     <h2 className="text-xl sm:text-2xl font-bold text-[#FEFEFF]">
                       {activeOsInfo.label}
                     </h2>
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-amber-500/15 border border-amber-500/30 text-amber-300 font-semibold">
-                      Coming Soon
+                    <span
+                      className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold border ${
+                        activeOsInfo.releaseAvailable
+                          ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300'
+                          : 'bg-amber-500/15 border-amber-500/30 text-amber-300'
+                      }`}
+                    >
+                      {activeOsInfo.versionLabel}
                     </span>
                   </div>
                   <div className="flex items-center gap-2 text-xs text-[#A5A9C5] mt-1 font-mono">
@@ -221,32 +253,46 @@ export default function DownloadPage() {
 
               <div className="flex flex-col sm:flex-row gap-3">
                 <a
-                  href="https://github.com/TechyCSR/Codia"
+                  href={CODIA_REPO_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-[#0D0F1B] border border-[#968BFF]/25 hover:border-[#968BFF] text-[#DFD9FF] hover:text-[#FEFEFF] px-6 py-3.5 rounded-xl font-semibold text-xs shadow-sm active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+                  className="bg-[#0D0F1B] border border-[#968BFF]/25 hover:border-[#968BFF] text-[#DFD9FF] hover:text-[#FEFEFF] px-5 py-3.5 rounded-xl font-semibold text-xs shadow-sm active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
                 >
                   <Github className="w-4 h-4 text-[#968BFF]" />
                   <span>View Repository</span>
                   <ExternalLink className="w-3.5 h-3.5 text-[#A5A9C5]" />
                 </a>
 
-                <button
-                  type="button"
-                  disabled
-                  className="px-6 py-3.5 rounded-xl bg-[#0D0F1B]/60 border border-[#968BFF]/15 text-[#A5A9C5] font-semibold text-xs flex items-center justify-center gap-2 cursor-not-allowed whitespace-nowrap"
-                >
-                  <Clock className="w-3.5 h-3.5 text-amber-400" />
-                  <span>Binary Coming Soon</span>
-                </button>
+                {activeOsInfo.releaseAvailable && activeOsInfo.downloadUrl ? (
+                  <a
+                    href={activeOsInfo.downloadUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#968BFF] to-[#5F84FF] text-white font-bold text-xs shadow-[0_4px_20px_-2px_rgba(150,139,255,0.45)] hover:brightness-110 transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>Download Codia v1.0.0 (.exe)</span>
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    disabled
+                    className="px-6 py-3.5 rounded-xl bg-[#0D0F1B]/60 border border-[#968BFF]/15 text-[#A5A9C5] font-semibold text-xs flex items-center justify-center gap-2 cursor-not-allowed whitespace-nowrap"
+                  >
+                    <Clock className="w-3.5 h-3.5 text-amber-400" />
+                    <span>Binary Coming Soon</span>
+                  </button>
+                )}
               </div>
             </div>
 
-            {/* Official Release Transparency Notice */}
+            {/* Official Release Notice */}
             <div className="py-4 border-b border-[#968BFF]/15 flex items-start gap-3 text-xs text-[#A5A9C5]">
               <Info className="w-4 h-4 text-[#968BFF] shrink-0 mt-0.5" />
               <p className="leading-relaxed">
-                Official compiled installer binaries are currently undergoing packaging and release verification. You can track progress, inspect the codebase, or clone and run the application locally from the verified project repository.
+                {activeOsInfo.releaseAvailable
+                  ? 'Run Codia-Setup-1.0.0.exe to install Codia with Desktop & Start Menu shortcuts. If Windows SmartScreen prompts on first launch, click "More info" -> "Run anyway". Sign in inside the app with the same GitHub or Google account you use on this dashboard.'
+                  : 'Compiled macOS .dmg builds require Apple notarization and are coming soon. You can inspect or run the full source client locally from the GitHub repository.'}
               </p>
             </div>
 
@@ -265,7 +311,7 @@ export default function DownloadPage() {
                     <span>Clone Repository</span>
                   </div>
                   <pre className="text-[11px] text-[#DFD9FF] font-mono mt-2 p-2 rounded-xl bg-[#070913] border border-[#968BFF]/20 overflow-x-auto">
-                    git clone https://github.com/TechyCSR/Codia.git
+                    git clone https://github.com/ianujvarshney/Codia.git
                   </pre>
                 </div>
 
