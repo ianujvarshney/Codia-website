@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Security Architecture — Local Key Vault & Privacy Boundaries',
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
     title: 'Security Architecture — Local Key Vault & Privacy Boundaries | Codia AI',
     description:
       "Review Codia's security architecture: local API key vault, encrypted HTTPS cloud connections, memory-only screen captures, and operating system display affinity protection.",
-    url: 'https://codia.ai/security',
+    url: `${SITE_URL}/security`,
     images: [
       {
         url: '/app-icon.png',

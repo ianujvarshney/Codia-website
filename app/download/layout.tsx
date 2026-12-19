@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Download Codia Desktop Client — Windows & macOS',
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
     title: 'Download Codia Desktop Client — Windows & macOS | Codia AI',
     description:
       'Download the Codia desktop assistant for Windows and macOS. Track official release package availability or build directly from the source repository.',
-    url: 'https://codia.ai/download',
+    url: `${SITE_URL}/download`,
     images: [
       {
         url: '/app-icon.png',

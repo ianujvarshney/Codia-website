@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { ThemeProvider } from '@/hooks/useTheme';
+import { SITE_URL } from '@/lib/site';
+
+const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://codia.ai'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'Codia — AI Desktop Assistant for Technical Interviews & Focus',
     template: '%s | Codia AI',
@@ -11,7 +14,7 @@ export const metadata: Metadata = {
   description:
     'Codia is a private AI desktop assistant engineered for live technical interviews, algorithmic problem-solving, and engineering meetings. Powered by four synchronized floating interfaces, local Whisper transcription, and platform content protection.',
   applicationName: 'Codia',
-  authors: [{ name: 'Codia Engineering Team', url: 'https://codia.ai' }],
+  authors: [{ name: 'Codia Engineering Team', url: SITE_URL }],
   creator: 'Codia Technologies',
   publisher: 'Codia Technologies',
   keywords: [
@@ -29,7 +32,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://codia.ai',
+    url: SITE_URL,
     siteName: 'Codia AI',
     title: 'Codia — AI Desktop Assistant for Technical Interviews & Focus',
     description:
@@ -65,6 +68,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/',
   },
+  ...(googleSiteVerification
+    ? { verification: { google: googleSiteVerification } }
+    : {}),
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
@@ -89,7 +95,7 @@ const structuredData = {
   operatingSystem: 'Windows 10/11 (64-bit), macOS 12.0+',
   description:
     'Private AI desktop assistant engineered for technical interviews, algorithmic problem-solving, and live meetings with real-time speech transcription and floating HUD overlays.',
-  url: 'https://codia.ai',
+  url: SITE_URL,
   softwareVersion: '1.0.0',
   featureList: [
     'Four synchronized native floating windows (Island dock, Solution HUD, Chat, and Preferences)',

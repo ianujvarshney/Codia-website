@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Features — Multimodal Vision, Dual Speech & HUD Transforms',
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
     title: 'Features — Multimodal Vision, Dual Speech & HUD Transforms | Codia AI',
     description:
       "Explore Codia's modular AI engine: dual speech audio pipelines, direct multimodal vision analysis, and 8 one-tap adaptive answer transforms.",
-    url: 'https://codia.ai/features',
+    url: `${SITE_URL}/features`,
     images: [
       {
         url: '/app-icon.png',

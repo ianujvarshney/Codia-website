@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'FAQ & Global Hotkeys — Technical Interview Questions',
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
     title: 'FAQ & Global Hotkeys — Technical Interview Questions | Codia AI',
     description:
       'Frequently asked questions about Codia: screen share visibility, cursor behavior, mouse click-through mode, resume grounding, and global keyboard shortcuts.',
-    url: 'https://codia.ai/faq',
+    url: `${SITE_URL}/faq`,
     images: [
       {
         url: '/app-icon.png',

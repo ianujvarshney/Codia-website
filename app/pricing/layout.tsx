@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Pricing & AI Usage Economics — Bring Your Own Key',
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
     title: 'Pricing & AI Usage Economics — Bring Your Own Key | Codia AI',
     description:
       'Codia desktop client is free to use with your own API credentials. Transparent usage economics with direct Gemini and Claude cloud API billing and optional local Whisper compute.',
-    url: 'https://codia.ai/pricing',
+    url: `${SITE_URL}/pricing`,
     images: [
       {
         url: '/app-icon.png',
