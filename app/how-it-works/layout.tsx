@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'How It Works — Technical Interview Specialization Pipeline',
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
     title: 'How It Works — Technical Interview Specialization Pipeline | Codia AI',
     description:
       'Understand how Codia structures live technical interview assistance across algorithmic DSA, system design architectures, and behavioral rounds.',
-    url: 'https://codia.ai/how-it-works',
+    url: `${SITE_URL}/how-it-works`,
     images: [
       {
         url: '/app-icon.png',

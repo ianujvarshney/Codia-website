@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Window Content Protection & Display Affinity Guide',
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
     title: 'Window Content Protection & Display Affinity Guide | Codia AI',
     description:
       "Technical guide to Codia's window display affinity implementation. Learn how WDA_EXCLUDE and NSWindowSharingNone prevent assistive overlays from appearing in screen shares.",
-    url: 'https://codia.ai/stealth',
+    url: `${SITE_URL}/stealth`,
     images: [
       {
         url: '/app-icon.png',
