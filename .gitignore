@@ -46,3 +46,8 @@ next-env.d.ts
 .eslintcache
 .turbo
 .swc
+
+# local-only video/media assets (never commit videos)
+/local-videos/
+/app/Videos/
+*.mp4
