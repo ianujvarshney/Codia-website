@@ -8,11 +8,11 @@ const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Codia — AI Desktop Assistant for Technical Interviews & Focus',
-    template: '%s | Codia AI',
+    default: 'Codia - AI Desktop Copilot',
+    template: '%s | Codia',
   },
   description:
-    'Codia is a private AI desktop assistant engineered for live technical interviews, algorithmic problem-solving, and engineering meetings. Powered by four synchronized floating interfaces, local Whisper transcription, and platform content protection.',
+    'Your real-time desktop AI copilot for engineering calls and live coding interviews.',
   applicationName: 'Codia',
   authors: [{ name: 'Codia Engineering Team', url: SITE_URL }],
   creator: 'Codia Technologies',
@@ -33,26 +33,23 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: SITE_URL,
-    siteName: 'Codia AI',
-    title: 'Codia — AI Desktop Assistant for Technical Interviews & Focus',
-    description:
-      'Four native floating interfaces seamlessly synchronized across your desktop workflow with local audio processing, multimodal screen analysis, and OS window content protection.',
+    siteName: 'Codia',
+    title: 'Codia - AI Desktop Copilot',
+    description: 'Your AI copilot for engineering calls.',
     images: [
       {
-        url: '/app-icon.png',
-        width: 512,
-        height: 512,
-        alt: 'Codia - AI Desktop Assistant',
+        url: '/codia-og.png',
+        width: 1200,
+        height: 628,
+        alt: 'Codia AI Desktop Copilot',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Codia — AI Desktop Assistant for Technical Interviews & Focus',
-    description:
-      'Private AI desktop copilot for technical interviews and engineering meetings with local Whisper speech processing and direct cloud API integration.',
-    creator: '@codia_ai',
-    images: ['/app-icon.png'],
+    title: 'Codia - AI Desktop Copilot',
+    description: 'Your AI copilot for engineering calls.',
+    images: ['/codia-og.png'],
   },
   robots: {
     index: true,
