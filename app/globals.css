@@ -375,3 +375,23 @@ html.light .glass-pill {
   border: 1px solid rgba(91, 76, 230, 0.22);
   color: #4338CA;
 }
+
+/* Temporary Christmas & New Year 2D Snowfall */
+@keyframes codia-snowfall {
+  0% {
+    transform: translate3d(0, -2vh, 0);
+  }
+  50% {
+    transform: translate3d(18px, 50vh, 0);
+  }
+  100% {
+    transform: translate3d(-12px, 104vh, 0);
+  }
+}
+
+.codia-snowflake {
+  animation-name: codia-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
