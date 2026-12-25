@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { ThemeProvider } from '@/hooks/useTheme';
+import { HolidayOverlay } from '@/components/holiday/HolidayOverlay';
 import { SITE_URL } from '@/lib/site';
 
 const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
@@ -136,6 +137,7 @@ export default function RootLayout({
               aria-hidden="true"
               className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_50%_0%,rgba(150,139,255,0.14)_0%,rgba(95,132,255,0.06)_50%,transparent_70%)] dark:bg-[radial-gradient(circle_at_50%_0%,rgba(150,139,255,0.22)_0%,rgba(95,132,255,0.10)_50%,transparent_70%)]"
             />
+            <HolidayOverlay />
             {children}
           </div>
         </ThemeProvider>

@@ -18,6 +18,7 @@ import {
   Play,
 } from 'lucide-react';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { HolidayHeroBanner } from '@/components/holiday/HolidayHeroBanner';
 
 interface InteractiveHero2DProps {
   onOpenDownload?: () => void;
@@ -82,6 +83,8 @@ export function InteractiveHero2D({ onOpenDownload }: InteractiveHero2DProps) {
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="text-center max-w-4xl mx-auto flex flex-col items-center"
         >
+          <HolidayHeroBanner onOpenDownload={onOpenDownload} />
+
           {/* Status Badge */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#141727]/90 border border-[#968BFF]/25 backdrop-blur-md mb-5 shadow-lg">
             <span className={`w-2 h-2 rounded-full bg-emerald-400 ${reducedMotion ? '' : 'animate-pulse'}`} />
