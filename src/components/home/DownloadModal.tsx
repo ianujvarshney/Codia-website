@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
-import { Download, Monitor, Apple, Terminal, X, ShieldCheck, Clock } from 'lucide-react';
+import Link from 'next/link';
+import { Download, Monitor, Apple, X, ShieldCheck, Clock, ArrowRight, CheckCircle2 } from 'lucide-react';
 
 interface DownloadModalProps {
   isOpen: boolean;
@@ -117,51 +118,59 @@ export function DownloadModal({ isOpen, onClose }: DownloadModalProps) {
             Select Your Operating System
           </h3>
           <p id="download-modal-description" className="mt-1.5 text-xs sm:text-sm text-[#A5A9C5]">
-            Native 64-bit Electron client with local speech recognition and floating HUD windows.
+            Native 64-bit desktop client. Sign in with Google or GitHub inside the app for 5 free questions — no card needed.
           </p>
         </div>
 
         {/* Download Targets */}
         <div className="space-y-3">
-          {/* Windows Installer */}
-          <div className="p-4 rounded-2xl bg-[#0D0F1B]/80 border border-[#968BFF]/15 flex items-center justify-between">
+          {/* Windows Installer (LIVE v1.0.0) */}
+          <div className="p-4 rounded-2xl bg-[#0D0F1B]/90 border border-emerald-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#141727] border border-[#968BFF]/25 flex items-center justify-center text-[#968BFF] shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-[#141727] border border-[#968BFF]/35 flex items-center justify-center text-[#968BFF] shadow-sm shrink-0">
                 <Monitor className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-sm font-semibold text-[#FEFEFF]">Windows (x64 Installer)</h4>
-                <p className="text-xs text-[#A5A9C5]">Windows 10 / 11 · 64-bit Setup</p>
+                <div className="flex items-center gap-2">
+                  <h4 className="text-sm font-semibold text-[#FEFEFF]">Windows (x64 Installer)</h4>
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-emerald-500/15 border border-emerald-500/35 text-emerald-300">
+                    <CheckCircle2 className="w-2.5 h-2.5" />
+                    v1.0.0 Live
+                  </span>
+                </div>
+                <p className="text-xs text-[#A5A9C5]">Windows 10 / 11 · NSIS Setup (.exe)</p>
               </div>
             </div>
-            <span
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#141727] border border-[#968BFF]/20 text-[#A5A9C5] text-xs font-mono select-none cursor-not-allowed shadow-sm"
-              aria-disabled="true"
+            <a
+              href="/api/download/windows"
+              onClick={onClose}
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#968BFF] to-[#5F84FF] text-white text-xs font-bold shadow-[0_4px_20px_-2px_rgba(150,139,255,0.45)] hover:brightness-110 transition-all whitespace-nowrap cursor-pointer"
             >
-              <Clock className="w-3 h-3 text-[#A5A9C5]" />
-              Coming Soon
-            </span>
+              <Download className="w-3.5 h-3.5" />
+              <span>Download (.exe)</span>
+            </a>
           </div>
 
-          {/* Windows Portable */}
-          <div className="p-4 rounded-2xl bg-[#0D0F1B]/80 border border-[#968BFF]/15 flex items-center justify-between">
+          {/* Full Download & Setup Guide */}
+          <Link
+            href="/download"
+            onClick={onClose}
+            className="p-4 rounded-2xl bg-[#0D0F1B]/80 border border-[#968BFF]/20 hover:border-[#968BFF]/55 flex items-center justify-between transition-colors group"
+          >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#141727] border border-[#5F84FF]/25 flex items-center justify-center text-[#5F84FF] shadow-sm">
-                <Terminal className="w-5 h-5" />
+              <div className="w-10 h-10 rounded-xl bg-[#141727] border border-[#5F84FF]/25 flex items-center justify-center text-[#5F84FF] shadow-sm shrink-0">
+                <ShieldCheck className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-sm font-semibold text-[#FEFEFF]">Windows Portable</h4>
-                <p className="text-xs text-[#A5A9C5]">Standalone single-executable</p>
+                <h4 className="text-sm font-semibold text-[#FEFEFF]">Full Download &amp; Setup Page</h4>
+                <p className="text-xs text-[#A5A9C5]">Install steps, hotkeys &amp; platform compatibility</p>
               </div>
             </div>
-            <span
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#141727] border border-[#968BFF]/20 text-[#A5A9C5] text-xs font-mono select-none cursor-not-allowed shadow-sm"
-              aria-disabled="true"
-            >
-              <Clock className="w-3 h-3 text-[#A5A9C5]" />
-              Coming Soon
+            <span className="inline-flex items-center gap-1 text-xs font-mono font-semibold text-[#968BFF] group-hover:translate-x-0.5 transition-transform">
+              Open
+              <ArrowRight className="w-3.5 h-3.5" />
             </span>
-          </div>
+          </Link>
 
           {/* macOS Universal */}
           <div className="p-4 rounded-2xl bg-[#0D0F1B]/80 border border-[#968BFF]/15 flex items-center justify-between">
@@ -188,9 +197,9 @@ export function DownloadModal({ isOpen, onClose }: DownloadModalProps) {
         <div className="mt-6 pt-4 border-t border-[#968BFF]/15 flex items-center justify-between text-[11px] font-mono text-[#A5A9C5]">
           <span className="flex items-center gap-1">
             <ShieldCheck className="w-3 h-3 text-emerald-400" />
-            Verified Clean Binary
+            5 Free Questions Included
           </span>
-          <span>Official Release Pending</span>
+          <span>Windows v1.0.0 Available</span>
         </div>
       </div>
     </div>
