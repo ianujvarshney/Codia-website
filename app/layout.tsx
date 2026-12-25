@@ -35,11 +35,12 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: SITE_URL,
     siteName: 'Codia',
-    title: 'Codia - AI Desktop Copilot',
-    description: 'Your AI copilot for engineering calls.',
+    title: 'Codia — AI Desktop Copilot · Holiday Kickstart (5 Free Qs)',
+    description:
+      'Start 2027 coding prep with 5 Free Questions (no card needed). Real-time screen study, Big-O explanations & local Whisper voice notes.',
     images: [
       {
-        url: '/codia-og.png',
+        url: '/codia-og.png?v=2027',
         width: 1200,
         height: 628,
         alt: 'Codia AI Desktop Copilot',
@@ -48,9 +49,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Codia - AI Desktop Copilot',
-    description: 'Your AI copilot for engineering calls.',
-    images: ['/codia-og.png'],
+    title: 'Codia — AI Desktop Copilot · Holiday Kickstart (5 Free Qs)',
+    description:
+      'Start 2027 coding prep with 5 Free Questions (no card needed). Real-time screen study, Big-O explanations & local Whisper voice notes.',
+    images: ['/codia-og.png?v=2027'],
   },
   robots: {
     index: true,

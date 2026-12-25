@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation';
 import { Download, Menu, X, LayoutDashboard, LogIn, Sun, Moon } from 'lucide-react';
 import { useWebSession } from '@/hooks/useWebSession';
 import { useTheme } from '@/hooks/useTheme';
+import { SantaLogoMark } from '@/components/holiday/SantaLogoMark';
 
 interface SiteNavbarProps {
   onOpenDownload?: () => void;
@@ -73,14 +74,7 @@ export function SiteNavbar({ onOpenDownload }: SiteNavbarProps) {
           className="flex items-center gap-2.5 group focus:outline-none focus:ring-2 focus:ring-[#968BFF]/50 rounded-xl p-1 -m-1"
           aria-label="Codia Home"
         >
-          <Image
-            src="/logo.png"
-            alt="Codia Logo"
-            width={28}
-            height={28}
-            className="rounded-full transition-transform group-hover:scale-105"
-            priority
-          />
+          <SantaLogoMark size={28} priority />
           <span className="font-bold tracking-tight text-[#0F172A] dark:text-[#FEFEFF] text-lg">Codia</span>
           <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#968BFF]/15 dark:bg-[#968BFF]/10 border border-[#968BFF]/30 dark:border-[#968BFF]/25 text-[#5B4CE6] dark:text-[#968BFF] hidden sm:inline">
             v2.0

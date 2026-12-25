@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
+import { SantaLogoMark } from '@/components/holiday/SantaLogoMark';
 
 export function SiteFooter() {
   const currentYear = new Date().getFullYear();
@@ -31,7 +31,7 @@ export function SiteFooter() {
           {/* Brand Column */}
           <div className="md:col-span-1 space-y-4">
             <Link href="/" className="inline-flex items-center gap-2.5 group">
-              <Image src="/logo.png" alt="Codia Logo" width={28} height={28} className="rounded-full" />
+              <SantaLogoMark size={28} />
               <span className="font-bold tracking-tight text-[#FEFEFF] text-lg">Codia</span>
             </Link>
             <p className="text-xs text-[#A5A9C5] leading-relaxed max-w-xs">
