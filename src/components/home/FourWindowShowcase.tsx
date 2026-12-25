@@ -1,8 +1,7 @@
 'use client';
 
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
-import dynamic from 'next/dynamic';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Layers,
@@ -16,31 +15,10 @@ import {
   Maximize2,
   X,
   Sparkles,
-  Eye,
-  Box,
   CheckCircle2,
-  ExternalLink,
 } from 'lucide-react';
-import { useReducedMotion } from '@/hooks/useReducedMotion';
-import { useGSAP } from '@/lib/gsap-register';
-import { ScrollTrigger } from '@/lib/gsap-register';
-import type { TheaterWindowId } from '../3d/showcase/WindowTheater3D';
 
-// Dynamically import the 3D Window Theater stage
-const WindowTheater3D = dynamic(
-  () => import('../3d/showcase/WindowTheater3D').then((mod) => mod.WindowTheater3D),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="w-full h-[520px] sm:h-[620px] lg:h-[700px] rounded-3xl bg-[#141727] border border-[#968BFF]/20 flex items-center justify-center">
-        <div className="flex flex-col items-center gap-2">
-          <div className="w-6 h-6 border-2 border-[#968BFF] border-t-transparent rounded-full animate-spin" />
-          <span className="text-xs font-mono text-[#A5A9C5]">Loading 3D Window Theater...</span>
-        </div>
-      </div>
-    ),
-  }
-);
+type TheaterWindowId = 'island' | 'hud' | 'chat' | 'settings';
 
 interface WindowProfile {
   id: TheaterWindowId;
@@ -138,11 +116,7 @@ const WINDOWS: WindowProfile[] = [
 
 export function FourWindowShowcase() {
   const [activeTab, setActiveTab] = useState<TheaterWindowId>('hud');
-  const [viewMode, setViewMode] = useState<'centered' | '3d'>('centered');
   const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const reducedMotion = useReducedMotion();
 
   const activeWindow = WINDOWS.find((w) => w.id === activeTab) || WINDOWS[1];
 
@@ -161,30 +135,8 @@ export function FourWindowShowcase() {
     };
   }, [lightboxOpen]);
 
-  useGSAP(
-    () => {
-      if (typeof window === 'undefined' || reducedMotion || !containerRef.current) return;
-
-      const trigger = ScrollTrigger.create({
-        trigger: containerRef.current,
-        start: 'top 80%',
-        end: 'bottom 20%',
-        scrub: 1.0,
-        onUpdate: (self) => {
-          setScrollProgress(self.progress);
-        },
-      });
-
-      return () => {
-        trigger.kill();
-      };
-    },
-    { scope: containerRef, dependencies: [reducedMotion] }
-  );
-
   return (
     <section
-      ref={containerRef}
       id="windows"
       className="relative py-20 sm:py-28 bg-[#0D0F1B] text-[#FEFEFF] overflow-hidden border-t border-[#968BFF]/15 transition-colors duration-300"
     >
@@ -229,7 +181,7 @@ export function FourWindowShowcase() {
           </motion.p>
         </div>
 
-        {/* STEP 2: Window Tab Selector & View Mode Switcher */}
+        {/* STEP 2: Window Tab Selector */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
           {/* Window Tabs */}
           <div className="flex flex-wrap items-center justify-center gap-2">
@@ -252,43 +204,18 @@ export function FourWindowShowcase() {
             })}
           </div>
 
-          {/* View Format Switcher: Modern Centered (2D) vs 3D Perspective */}
-          <div className="inline-flex items-center p-1 rounded-xl bg-[#141727] border border-[#968BFF]/25 shadow-inner">
-            <button
-              type="button"
-              onClick={() => setViewMode('centered')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium flex items-center gap-1.5 transition-all cursor-pointer ${
-                viewMode === 'centered'
-                  ? 'bg-gradient-to-r from-[#968BFF] to-[#5F84FF] text-white shadow-sm'
-                  : 'text-[#A5A9C5] hover:text-[#FEFEFF]'
-              }`}
-              title="Modern Centered Format: Crisp, high-definition, unclipped view"
-            >
-              <Monitor className="w-3.5 h-3.5" />
-              <span>Centered Modern View</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode('3d')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium flex items-center gap-1.5 transition-all cursor-pointer ${
-                viewMode === '3d'
-                  ? 'bg-gradient-to-r from-[#968BFF] to-[#5F84FF] text-white shadow-sm'
-                  : 'text-[#A5A9C5] hover:text-[#FEFEFF]'
-              }`}
-              title="3D Perspective Stage: Interactive physics and depth"
-            >
-              <Box className="w-3.5 h-3.5" />
-              <span>3D Perspective</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setLightboxOpen(true)}
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#141727] border border-[#968BFF]/25 text-xs font-mono text-[#DFD9FF] hover:border-[#968BFF] transition-all cursor-pointer"
+          >
+            <Monitor className="w-3.5 h-3.5 text-[#968BFF]" />
+            <span>Full Resolution View</span>
+          </button>
         </div>
 
-        {/* STEP 3: Heroic Centered Showcase Stage */}
+        {/* STEP 3: Heroic Centered 2D Showcase Stage */}
         <div className="mb-12">
-          {viewMode === 'centered' ? (
-            /* ======================================================== */
-            /* 1. MODERN CENTERED VIEW: Sharp, Perfectly Framed & Proportional */
-            /* ======================================================== */
             <motion.div
               key={`centered-${activeWindow.id}`}
               initial={{ opacity: 0, scale: 0.98 }}
@@ -333,7 +260,7 @@ export function FourWindowShowcase() {
               {/* Centered Application Display Area */}
               <div
                 onClick={() => setLightboxOpen(true)}
-                className="relative min-h-[460px] sm:min-h-[560px] lg:min-h-[620px] rounded-2xl bg-gradient-to-b from-[#0D0F1B]/95 via-[#0D0F1B] to-[#141727]/90 border border-[#968BFF]/15 flex items-center justify-center p-4 sm:p-10 cursor-pointer group overflow-hidden"
+                className="codia-mockup-dark relative min-h-[460px] sm:min-h-[560px] lg:min-h-[620px] rounded-2xl bg-gradient-to-b from-[#0D0F1B]/95 via-[#0D0F1B] to-[#141727]/90 border border-[#968BFF]/15 flex items-center justify-center p-4 sm:p-10 cursor-pointer group overflow-hidden"
                 title="Click to view full-resolution centered lightbox"
               >
                 {/* Ambient Radial Spotlight */}
@@ -373,22 +300,6 @@ export function FourWindowShowcase() {
                 </div>
               </div>
             </motion.div>
-          ) : (
-            /* ======================================================== */
-            /* 2. 3D PERSPECTIVE VIEW: Unclipped 3D Physics Stage        */
-            /* ======================================================== */
-            <motion.div
-              key="stage-3d"
-              initial={{ opacity: 0, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.4 }}
-            >
-              <WindowTheater3D
-                activeWindowId={activeTab}
-                scrollProgress={scrollProgress}
-              />
-            </motion.div>
-          )}
         </div>
 
         {/* STEP 4: Active Window Specifications & Capabilities Grid */}
@@ -452,7 +363,7 @@ export function FourWindowShowcase() {
                 <div className="mt-6 pt-4 border-t border-[#968BFF]/15 flex items-center justify-between text-xs font-mono text-[#A5A9C5]">
                   <span>Active Presentation</span>
                   <span className="text-[#968BFF] font-semibold">
-                    {viewMode === 'centered' ? 'Centered Modern Format' : '3D Physical Model'}
+                    2D Interactive Showcase
                   </span>
                 </div>
               </div>

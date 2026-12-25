@@ -303,3 +303,75 @@
     font-family: 'Poppins', system-ui, sans-serif;
   }
 }
+
+/* ============================================================================
+   Royal Light Mode System (Activated when html.light is selected via ThemeProvider)
+   Preserves .codia-mockup-dark panels & gradient buttons in high contrast.
+   ============================================================================ */
+html.light {
+  color-scheme: light;
+  background-color: #F7F8FC;
+  color: #0F172A;
+}
+
+html.light body {
+  background-color: #F7F8FC;
+  color: #0F172A;
+}
+
+html.light .bg-\[\#0D0F1B\]:not(.codia-mockup-dark):not(.codia-mockup-dark *),
+html.light .bg-\[\#0D0F1B\]\/95:not(.codia-mockup-dark):not(.codia-mockup-dark *),
+html.light .bg-\[\#0D0F1B\]\/90:not(.codia-mockup-dark):not(.codia-mockup-dark *),
+html.light .bg-\[\#0D0F1B\]\/80:not(.codia-mockup-dark):not(.codia-mockup-dark *),
+html.light .bg-\[\#090B14\]:not(.codia-mockup-dark):not(.codia-mockup-dark *) {
+  background-color: #F7F8FC !important;
+}
+
+html.light .bg-\[\#141727\]:not(.codia-mockup-dark):not(.codia-mockup-dark *),
+html.light .bg-\[\#141727\]\/95:not(.codia-mockup-dark):not(.codia-mockup-dark *),
+html.light .bg-\[\#141727\]\/90:not(.codia-mockup-dark):not(.codia-mockup-dark *),
+html.light .bg-\[\#141727\]\/80:not(.codia-mockup-dark):not(.codia-mockup-dark *) {
+  background-color: #FFFFFF !important;
+  box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.08);
+}
+
+html.light .bg-\[\#070913\]:not(.codia-mockup-dark):not(.codia-mockup-dark *) {
+  background-color: #EEF1FA !important;
+}
+
+html.light .text-\[\#FEFEFF\]:not(.codia-mockup-dark):not(.codia-mockup-dark *):not([class*="from-"]):not([class*="from-"] *) {
+  color: #0F172A !important;
+}
+
+html.light .text-\[\#A5A9C5\]:not(.codia-mockup-dark):not(.codia-mockup-dark *) {
+  color: #475569 !important;
+}
+
+html.light .text-\[\#DFD9FF\]:not(.codia-mockup-dark):not(.codia-mockup-dark *):not([class*="from-"]) {
+  color: #4338CA !important;
+}
+
+html.light .text-\[\#968BFF\]:not(.codia-mockup-dark):not(.codia-mockup-dark *):not(.bg-clip-text) {
+  color: #5B4CE6 !important;
+}
+
+html.light .text-emerald-400:not(.codia-mockup-dark):not(.codia-mockup-dark *),
+html.light .text-emerald-300:not(.codia-mockup-dark):not(.codia-mockup-dark *) {
+  color: #047857 !important;
+}
+
+html.light .bg-clip-text.from-\[\#FEFEFF\] {
+  --tw-gradient-from: #1E1B4B var(--tw-gradient-from-position) !important;
+}
+
+html.light .glass-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(91, 76, 230, 0.16);
+  box-shadow: 0 12px 32px -10px rgba(15, 23, 42, 0.08);
+}
+
+html.light .glass-pill {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(91, 76, 230, 0.22);
+  color: #4338CA;
+}

@@ -110,8 +110,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark scroll-smooth font-sans" style={{ colorScheme: 'dark' }} suppressHydrationWarning>
+    <html lang="en" className="dark scroll-smooth font-sans" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('codia-theme');if(t==='light'){document.documentElement.classList.remove('dark');document.documentElement.classList.add('light');document.documentElement.style.colorScheme='light';}else{document.documentElement.classList.add('dark');document.documentElement.classList.remove('light');document.documentElement.style.colorScheme='dark';}}catch(e){}})();`,
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
@@ -123,13 +128,13 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body className="min-h-screen bg-[#0D0F1B] text-[#FEFEFF] font-sans antialiased selection:bg-[#968BFF]/30 selection:text-[#FEFEFF]">
+      <body className="min-h-screen bg-[#F7F8FC] text-[#0F172A] dark:bg-[#0D0F1B] dark:text-[#FEFEFF] font-sans antialiased selection:bg-[#968BFF]/30 selection:text-[#0F172A] dark:selection:text-[#FEFEFF] transition-colors duration-300">
         <ThemeProvider>
-          <div className="relative min-h-screen flex flex-col bg-[#0D0F1B]">
+          <div className="relative min-h-screen flex flex-col bg-[#F7F8FC] dark:bg-[#0D0F1B] transition-colors duration-300">
             {/* Codia Logo Atmospheric Ambient Glow Mesh */}
             <div
               aria-hidden="true"
-              className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_50%_0%,rgba(150,139,255,0.22)_0%,rgba(95,132,255,0.10)_50%,transparent_70%)]"
+              className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_50%_0%,rgba(150,139,255,0.14)_0%,rgba(95,132,255,0.06)_50%,transparent_70%)] dark:bg-[radial-gradient(circle_at_50%_0%,rgba(150,139,255,0.22)_0%,rgba(95,132,255,0.10)_50%,transparent_70%)]"
             />
             {children}
           </div>
