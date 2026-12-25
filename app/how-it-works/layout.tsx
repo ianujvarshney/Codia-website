@@ -2,31 +2,31 @@ import type { Metadata } from 'next';
 import { SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'How It Works — Technical Interview Specialization Pipeline',
+  title: 'How It Works — Technical Practice & Study Pipeline',
   description:
-    'Understand how Codia structures live technical interview assistance across algorithmic DSA, system design architectures, and behavioral rounds.',
+    'Understand how Codia structures real-time study assistance, mock practice, algorithmic DSA explanations, system design breakdowns, and meeting recaps.',
   alternates: {
     canonical: '/how-it-works',
   },
   openGraph: {
-    title: 'How It Works — Technical Interview Specialization Pipeline | Codia AI',
+    title: 'How It Works — Technical Practice & Study Pipeline | Codia AI',
     description:
-      'Understand how Codia structures live technical interview assistance across algorithmic DSA, system design architectures, and behavioral rounds.',
+      'Understand how Codia structures real-time study assistance, mock practice, algorithmic DSA explanations, system design breakdowns, and meeting recaps.',
     url: `${SITE_URL}/how-it-works`,
     images: [
       {
         url: '/app-icon.png',
         width: 512,
         height: 512,
-        alt: 'How Codia Works — Technical Interview Assistance',
+        alt: 'How Codia Works — Technical Prep & Coding Copilot',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'How It Works — Technical Interview Specialization Pipeline | Codia AI',
+    title: 'How It Works — Technical Practice & Study Pipeline | Codia AI',
     description:
-      'Understand how Codia structures live technical interview assistance across algorithmic DSA, system design architectures, and behavioral rounds.',
+      'Understand how Codia structures real-time study assistance, mock practice, algorithmic DSA explanations, system design breakdowns, and meeting recaps.',
     images: ['/app-icon.png'],
   },
 };

@@ -104,7 +104,7 @@ export function ProductIntroduction() {
             transition={{ duration: 0.7, delay: 0.45 }}
             className="mt-4 text-base sm:text-lg text-[#A5A9C5] leading-relaxed"
           >
-            Conventional AI assistants fail in live technical environments: they require manual copy-pasting, disrupt screen share sessions, and generate verbose paragraphs. Codia is engineered directly into your OS workspace as four lightweight floating windows.
+            Conventional AI assistants interrupt engineering study and meetings: they require manual copy-pasting, clutter your editor, and generate verbose paragraphs. Codia runs cleanly on your desktop as four lightweight floating windows.
           </motion.p>
         </div>
 
@@ -124,7 +124,7 @@ export function ProductIntroduction() {
               </div>
               <h3 className="text-lg font-semibold text-[#FEFEFF]">Zero-Switching Overlay</h3>
               <p className="mt-2.5 text-sm text-[#A5A9C5] leading-relaxed">
-                Operates as transparent, click-through floating desktop windows over VS Code, terminal, or browser. You never switch windows or break focus during live technical assessments.
+                Operates as transparent, click-through floating desktop windows over VS Code, terminal, or browser. Stay in your workflow without switching windows during coding practice or calls.
               </p>
             </div>
             <div className="mt-6 pt-4 border-t border-[#968BFF]/15 flex items-center justify-between text-xs font-mono text-[#A5A9C5]">
@@ -145,9 +145,9 @@ export function ProductIntroduction() {
               <div className="w-10 h-10 rounded-xl bg-[#0D0F1B] border border-[#5F84FF]/30 flex items-center justify-center text-[#5F84FF] mb-5 shadow-sm">
                 <Zap className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-semibold text-[#FEFEFF]">Interview Brevity Engine</h3>
+              <h3 className="text-lg font-semibold text-[#FEFEFF]">Concise Answer Engine</h3>
               <p className="mt-2.5 text-sm text-[#A5A9C5] leading-relaxed">
-                Engineered with strict token clamping. Verbal explanations are delivered in concise 2–4 sentence summaries, paired with complete, optimal code blocks and Big-O complexity analysis.
+                Engineered with strict token clamping. Explanations are delivered in concise 2–4 sentence summaries, paired with complete optimal code blocks and Big-O complexity analysis.
               </p>
             </div>
             <div className="mt-6 pt-4 border-t border-[#968BFF]/15 flex items-center justify-between text-xs font-mono text-[#A5A9C5]">
@@ -168,14 +168,14 @@ export function ProductIntroduction() {
               <div className="w-10 h-10 rounded-xl bg-[#0D0F1B] border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-5 shadow-sm">
                 <FileText className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-semibold text-[#FEFEFF]">Resume Personalization</h3>
+              <h3 className="text-lg font-semibold text-[#FEFEFF]">Resume &amp; Project Context</h3>
               <p className="mt-2.5 text-sm text-[#A5A9C5] leading-relaxed">
-                Ingests your actual resume (PDF/DOCX) into system memory. Architectural and design responses automatically reference your past frameworks, databases, and microservices projects.
+                Ingests your resume (PDF/DOCX) into local session memory. Practice prep and technical discussions automatically reference your past frameworks, databases, and microservices work.
               </p>
             </div>
             <div className="mt-6 pt-4 border-t border-[#968BFF]/15 flex items-center justify-between text-xs font-mono text-[#A5A9C5]">
               <span>Context Routing</span>
-              <span className="text-[#FEFEFF] font-medium">Candidate History</span>
+              <span className="text-[#FEFEFF] font-medium">Personal History</span>
             </div>
           </motion.div>
         </div>

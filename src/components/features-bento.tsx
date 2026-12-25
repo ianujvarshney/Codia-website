@@ -128,7 +128,7 @@ export function FeaturesBento({ showHeader = false }: FeaturesBentoProps) {
               <div className="space-y-2 text-xs">
                 <div className="flex items-start gap-2.5">
                   <span className="px-2 py-0.5 rounded text-[10px] bg-[#141727] text-[#968BFF] border border-[#968BFF]/30 font-bold shrink-0">
-                    INTERVIEWER
+                    CALL AUDIO
                   </span>
                   <p className="text-[#FEFEFF] italic">
                     &ldquo;Could you explain how you would handle network partitions in a Raft consensus cluster?&rdquo;
@@ -223,7 +223,7 @@ export function FeaturesBento({ showHeader = false }: FeaturesBentoProps) {
         </motion.div>
 
         {/* ============================================================== */}
-        {/* CARD 3 (SPANS 4 COLS): Candidate Profile & Resume Injection */}
+        {/* CARD 3 (SPANS 4 COLS): Personal Profile & Resume Injection */}
         {/* ============================================================== */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}
@@ -254,7 +254,7 @@ export function FeaturesBento({ showHeader = false }: FeaturesBentoProps) {
               <div className="flex items-center justify-between text-xs">
                 <span className="text-[#FEFEFF] flex items-center gap-1.5 font-semibold">
                   <FileCode className="w-4 h-4 text-[#968BFF]" />
-                  candidate_profile_swe.pdf
+                  personal_profile_swe.pdf
                 </span>
                 <span className="text-emerald-400 text-[10px] font-bold font-mono">PARSED</span>
               </div>

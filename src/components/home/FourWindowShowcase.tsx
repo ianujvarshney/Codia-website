@@ -119,7 +119,7 @@ const WINDOWS: WindowProfile[] = [
     id: 'settings',
     name: '4. Preferences & Settings',
     shortTitle: 'Preferences Panel',
-    badge: 'Dual-Theme & Stealth',
+    badge: 'Themes & Privacy',
     file: 'settings.html',
     screenshot: '/settings-tab-2-stealth.png',
     dimensions: '720 × 580 px',
@@ -127,11 +127,11 @@ const WINDOWS: WindowProfile[] = [
     height: 580,
     hotkey: 'Ctrl + ,',
     description:
-      'Native preferences interface with Interview Focus, Stealth & Display controls (Royal Luxury Light vs. Obsidian Dark theme switcher, HUD opacity slider), Audio & Speech config, and global shortcut manager.',
+      'Native preferences interface with Practice Focus, Display & Privacy controls (Royal Luxury Light vs. Obsidian Dark theme switcher, HUD opacity slider), Audio & Speech config, and global shortcut manager.',
     features: [
       'Royal Luxury Light & Obsidian Dark theme switcher',
-      'Stealth overlay opacity slider (0% invisible – 100% solid)',
-      'Google Gemini 2.0 Flash API key storage and offline Whisper STT',
+      'Adjustable overlay opacity slider (10% translucent – 100% solid)',
+      'Managed Gemini & Claude cloud models + local Whisper STT',
     ],
   },
 ];

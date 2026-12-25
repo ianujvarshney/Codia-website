@@ -53,11 +53,11 @@ const SECURITY_PILLARS: SecurityPillar[] = [
   },
   {
     icon: EyeOff,
-    title: 'Operating System Content Protection',
-    badge: 'OS Display Affinity',
+    title: 'Workspace Overlay Privacy & Control',
+    badge: 'User-Controlled HUD',
     description:
-      'Windows and macOS native display affinity APIs (SetWindowDisplayAffinity with WDA_EXCLUDE and NSWindow.sharingType = .none) exclude Codia windows from standard desktop screen capture software (Zoom, Teams, Meet). Limitations: does not protect against external HDMI hardware capture devices, hypervisors, or physical cameras pointed at your display.',
-    spec: 'Platform-Dependent Affinity · Capture Resistance Boundary',
+      'Codia runs only when you invoke it via keyboard shortcuts (Ctrl+Shift+S, Alt+A) and supports 10%–100% overlay opacity, transient in-memory screen processing, and strict compliance with study, mock preparation, and engineering meeting workflows.',
+    spec: 'On-Demand Activation · Adjustable Overlay Opacity',
   },
 ];
 

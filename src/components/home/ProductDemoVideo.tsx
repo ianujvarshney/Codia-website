@@ -117,19 +117,19 @@ const CHAPTERS: VideoChapter[] = [
     id: 'ch-stealth',
     time: 32,
     duration: 8,
-    label: '0:32 Window Invisibility',
-    title: 'HARDWARE-LEVEL SCREEN SHARE INVISIBILITY',
-    subtitle: 'SetWindowDisplayAffinity(WDA_EXCLUDE) · ZOOM, MEET & TEAMS BYPASS',
-    category: 'CHAPTER 5/5: STEALTH AFFINITY',
-    telemetryTitle: 'KERNEL AFFINITY TELEMETRY',
+    label: '0:32 Workspace Focus',
+    title: 'DISTRACTION-FREE DESKTOP WORKFLOW',
+    subtitle: 'Alt+A CLICK-THROUGH PASSTHROUGH · 10%–100% OVERLAY OPACITY',
+    category: 'CHAPTER 5/5: WORKSPACE FOCUS',
+    telemetryTitle: 'ERGONOMICS TELEMETRY',
     telemetryMetrics: [
-      { label: 'WINDOW AFFINITY', value: 'WDA_EXCLUDE (Win32)' },
-      { label: 'MACOS AFFINITY', value: 'NSWindowSharingNone' },
-      { label: 'OPTICAL FOCAL LINE', value: '15px Beneath Webcam' },
-      { label: 'CURSOR STYLE', value: 'Native Arrow (No Morphing)' },
+      { label: 'PASSTHROUGH', value: 'Alt+A Editor Focus' },
+      { label: 'OVERLAY OPACITY', value: '10% – 100% Slider' },
+      { label: 'TOP DOCK', value: 'Compact Floating Bar' },
+      { label: 'CURSOR STYLE', value: 'Native Arrow (Consistent)' },
     ],
     footerNote:
-      'Native OS display affinity excludes Codia windows from desktop screen capture compositors. Interviewer sees a clean display.',
+      'Lightweight desktop ergonomics keep your IDE front and center for mock interview prep, coding study, and live meeting notes.',
   },
 ];
 
@@ -591,7 +591,7 @@ export function ProductDemoVideo() {
                 )}
 
                 {/* ------------------------------------------------------------ */}
-                {/* CHAPTER 5: OS Hardware Screen Share Invisibility             */}
+                {/* CHAPTER 5: Workspace Focus & Overlay Controls                 */}
                 {/* ------------------------------------------------------------ */}
                 {currentChapterIndex === 4 && (
                   <motion.div
@@ -602,37 +602,35 @@ export function ProductDemoVideo() {
                     transition={{ duration: 0.35 }}
                     className="w-full max-w-3xl flex flex-col items-center gap-3"
                   >
-                    {/* Split View Proof: Candidate Screen vs Meeting Stream */}
+                    {/* Split View: Editor Focus vs Private Notes */}
                     <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {/* Left: Candidate View */}
                       <div className="p-4 rounded-2xl bg-[#0D0F1B]/95 border-2 border-[#968BFF]/50 relative shadow-xl">
                         <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#968BFF]/20 text-xs font-mono">
                           <span className="text-[#FEFEFF] font-bold flex items-center gap-1.5">
                             <Eye className="w-3.5 h-3.5 text-[#968BFF]" />
-                            Your Display (Candidate)
+                            Active IDE Workflow
                           </span>
-                          <span className="text-emerald-400 font-bold text-[10px]">HUD VISIBLE</span>
+                          <span className="text-emerald-400 font-bold text-[10px]">ALT+A FOCUS</span>
                         </div>
                         <div className="p-3 rounded-xl bg-[#141727]/90 border border-[#968BFF]/25 text-xs text-[#DFD9FF] space-y-1">
-                          <div className="text-[#968BFF] font-bold">Codia HUD Active</div>
-                          <div className="text-[11px] text-[#A5A9C5]">15px beneath webcam (0.8° gaze angle)</div>
-                          <div className="text-[11px] text-[#A5A9C5]">Full code guidance & verbal talking points</div>
+                          <div className="text-[#968BFF] font-bold">Click-Through Enabled</div>
+                          <div className="text-[11px] text-[#A5A9C5]">Type directly inside VS Code or terminal</div>
+                          <div className="text-[11px] text-[#A5A9C5]">No window-switching friction mid-session</div>
                         </div>
                       </div>
 
-                      {/* Right: Interviewer Stream */}
                       <div className="p-4 rounded-2xl bg-[#0D0F1B]/95 border-2 border-emerald-500/50 relative shadow-xl">
                         <div className="flex items-center justify-between pb-2 mb-2 border-b border-emerald-500/20 text-xs font-mono">
                           <span className="text-[#FEFEFF] font-bold flex items-center gap-1.5">
                             <EyeOff className="w-3.5 h-3.5 text-emerald-400" />
-                            Zoom / Meet Stream
+                            On-Demand Workspace Privacy
                           </span>
-                          <span className="text-emerald-400 font-bold text-[10px]">100% INVISIBLE</span>
+                          <span className="text-emerald-400 font-bold text-[10px]">USER TRIGGERED</span>
                         </div>
                         <div className="p-3 rounded-xl bg-[#141727]/90 border border-emerald-500/25 text-xs text-[#DFD9FF] space-y-1">
-                          <div className="text-emerald-400 font-bold">WDA_EXCLUDE Active</div>
-                          <div className="text-[11px] text-[#A5A9C5]">Clean IDE desktop wallpaper captured</div>
-                          <div className="text-[11px] text-[#A5A9C5]">Zero overlay artifacts or cursor changes</div>
+                          <div className="text-emerald-400 font-bold">10%–100% Glass Opacity</div>
+                          <div className="text-[11px] text-[#A5A9C5]">Ctrl+Shift+C toggles HUD anytime</div>
+                          <div className="text-[11px] text-[#A5A9C5]">Built for study, prep &amp; meeting recaps</div>
                         </div>
                       </div>
                     </div>

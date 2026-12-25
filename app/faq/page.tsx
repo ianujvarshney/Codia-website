@@ -34,7 +34,7 @@ export default function FaqPage() {
             >
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               <HelpCircle className="w-3.5 h-3.5 text-[#968BFF]" />
-              <span>Candidate Knowledge Base</span>
+              <span>Developer Knowledge Base</span>
             </motion.div>
 
             <motion.h1
@@ -55,7 +55,7 @@ export default function FaqPage() {
               transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
               className="mt-5 text-base sm:text-lg text-[#A5A9C5] leading-relaxed max-w-2xl mx-auto"
             >
-              Everything you need to know about OS-level window protection, interaction modes, latency, and global hotkeys.
+              Everything you need to know about workspace overlay privacy, interaction modes, latency, and global hotkeys.
             </motion.p>
 
             {/* Quick Topic Pills */}
@@ -65,7 +65,7 @@ export default function FaqPage() {
               transition={{ duration: 0.65, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="mt-6 flex flex-wrap items-center justify-center gap-2"
             >
-              {['Screen Share Protection', 'Cursor Styling', 'Alt+A Click-Through', 'Resume Ingestion', 'Global Hotkeys'].map((tag) => (
+              {['Workspace Privacy', 'Overlay Opacity', 'Alt+A Click-Through', 'Resume Grounding', 'Global Hotkeys'].map((tag) => (
                 <span
                   key={tag}
                   className="px-3.5 py-1 rounded-full text-xs font-mono bg-[#141727]/80 border border-[#968BFF]/20 text-[#DFD9FF] shadow-sm"

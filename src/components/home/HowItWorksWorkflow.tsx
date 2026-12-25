@@ -36,7 +36,7 @@ const STEPS = [
     color: 'text-[#5F84FF]',
     bgColor: 'bg-[#141727] border-[#5F84FF]/30',
     description:
-      'The visual frame, speech transcript, and candidate resume profile are routed to Google Gemini or Anthropic Claude cloud APIs for algorithmic reasoning and edge-case verification.',
+      'The visual frame, speech transcript, and personal resume profile are routed to Google Gemini or Anthropic Claude cloud APIs for algorithmic reasoning and edge-case verification.',
     technicalDetail: 'Clamped token budget · Resume context injection',
   },
   {

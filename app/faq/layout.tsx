@@ -2,16 +2,16 @@ import type { Metadata } from 'next';
 import { SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'FAQ & Global Hotkeys — Technical Interview Questions',
+  title: 'FAQ & Global Hotkeys — Technical Prep & Copilot Questions',
   description:
-    'Frequently asked questions about Codia: screen share visibility, cursor behavior, mouse click-through mode, resume grounding, and global keyboard shortcuts.',
+    'Frequently asked questions about Codia: workspace overlay privacy, cursor behavior, mouse click-through mode, resume grounding, and global keyboard shortcuts.',
   alternates: {
     canonical: '/faq',
   },
   openGraph: {
-    title: 'FAQ & Global Hotkeys — Technical Interview Questions | Codia AI',
+    title: 'FAQ & Global Hotkeys — Technical Prep & Copilot Questions | Codia AI',
     description:
-      'Frequently asked questions about Codia: screen share visibility, cursor behavior, mouse click-through mode, resume grounding, and global keyboard shortcuts.',
+      'Frequently asked questions about Codia: workspace overlay privacy, cursor behavior, mouse click-through mode, resume grounding, and global keyboard shortcuts.',
     url: `${SITE_URL}/faq`,
     images: [
       {
@@ -24,9 +24,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'FAQ & Global Hotkeys — Technical Interview Questions | Codia AI',
+    title: 'FAQ & Global Hotkeys — Technical Prep & Copilot Questions | Codia AI',
     description:
-      'Frequently asked questions about Codia: screen share visibility, cursor behavior, mouse click-through mode, resume grounding, and global keyboard shortcuts.',
+      'Frequently asked questions about Codia: workspace overlay privacy, cursor behavior, mouse click-through mode, resume grounding, and global keyboard shortcuts.',
     images: ['/app-icon.png'],
   },
 };
@@ -37,18 +37,18 @@ const faqSchema = {
   mainEntity: [
     {
       '@type': 'Question',
-      name: 'Will the interviewer see Codia if I share my screen on Zoom, Google Meet, or Teams?',
+      name: 'How does Codia keep my workspace clean and distraction-free?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Codia configures native operating system window display affinity (SetWindowDisplayAffinity with WDA_EXCLUDE on Windows, and NSWindow.sharingType = .none on macOS via Electron). When standard desktop video conferencing software (Zoom, Google Meet, Microsoft Teams) captures the screen, the operating system compositor omits Codia’s window layer. Note: protection is platform-dependent and does not apply to external HDMI capture cards, hypervisors, or physical cameras pointed at your display.',
+        text: 'Codia floats as a compact translucent overlay (10% to 100% opacity) anchored to the top of your display. You can toggle visibility anytime with Alt+H or Ctrl/Cmd+Shift+C, or enable click-through mode with Alt+A so your mouse interacts directly with your IDE or notes without moving windows around.',
       },
     },
     {
       '@type': 'Question',
-      name: 'Does Codia change my mouse cursor or show hover indicators?',
+      name: 'Does Codia change my mouse cursor or steal focus during workflows?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'No. In conventional web apps or overlay tools, hovering over buttons morphs your cursor from the standard arrow into a pointing hand or I-beam text cursor—which can be noticeable during live screen sharing. Codia enforces the standard default arrow cursor across all HUD controls, interactive pills, and buttons to maintain visual consistency.',
+        text: 'No. Codia preserves a clean, consistent system arrow cursor across its floating overlay controls so your desktop environment stays predictable while switching between your IDE, terminal, and documentation.',
       },
     },
     {
@@ -69,10 +69,10 @@ const faqSchema = {
     },
     {
       '@type': 'Question',
-      name: 'What shortcuts control Codia during the interview?',
+      name: 'What shortcuts control Codia during practice or coding sessions?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Codia is built with low-level global hotkeys so you never have to click buttons or leave your IDE during live rounds: Ctrl/Cmd + Enter (Send Question / Quick Assist), Ctrl/Cmd + Space (Toggle Voice Listening), Ctrl/Cmd + Shift + S (Capture Screen & OCR), Ctrl/Cmd + Shift + C (Toggle HUD), Alt + A (Toggle Click-Through Mode), and Arrow Keys (Cycle History).',
+        text: 'Codia is built with low-level global hotkeys so you can navigate smoothly without leaving your IDE: Ctrl/Cmd + Enter (Send Question / Quick Assist), Ctrl/Cmd + Space (Toggle Voice Listening), Ctrl/Cmd + Shift + S (Capture Screen & OCR), Ctrl/Cmd + Shift + C (Toggle HUD), Alt + A (Toggle Click-Through Mode), and Arrow Keys (Cycle History).',
       },
     },
   ],

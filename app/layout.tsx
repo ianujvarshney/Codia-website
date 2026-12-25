@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: '%s | Codia',
   },
   description:
-    'Your real-time desktop AI copilot for engineering calls and live coding interviews.',
+    'Your real-time desktop AI copilot for engineering calls, mock technical practice, and study workflows.',
   applicationName: 'Codia',
   authors: [{ name: 'Codia Engineering Team', url: SITE_URL }],
   creator: 'Codia Technologies',
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     'System Design Interview',
     'Desktop HUD',
     'Real-time Audio Transcription',
-    'Window Content Protection',
+    'Workspace Display Privacy',
     'Whisper Speech Recognition',
   ],
   openGraph: {
@@ -92,14 +92,14 @@ const structuredData = {
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'Windows 10/11 (64-bit), macOS 12.0+',
   description:
-    'Private AI desktop assistant engineered for technical interviews, algorithmic problem-solving, and live meetings with real-time speech transcription and floating HUD overlays.',
+    'Private AI desktop copilot engineered for mock interview preparation, algorithmic study, and engineering meeting notes with real-time speech transcription and floating HUD overlays.',
   url: SITE_URL,
   softwareVersion: '1.0.0',
   featureList: [
     'Four synchronized native floating windows (Island dock, Solution HUD, Chat, and Preferences)',
     'Optional local speech-to-text transcription via whisper.cpp',
     'Direct in-memory screen analysis with multimodal models (Gemini & Claude)',
-    'Operating system window content protection (SetWindowDisplayAffinity / NSWindowSharingNone)',
+    'Adjustable workspace overlay opacity (10%–100%) & instant hide shortcut',
     'Global keyboard shortcuts and transparent click-through mouse mode',
   ],
 };

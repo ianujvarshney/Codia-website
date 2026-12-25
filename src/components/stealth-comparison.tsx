@@ -38,11 +38,11 @@ export function StealthComparison({ showHeader = false }: StealthComparisonProps
     {
       id: 'content-protection',
       icon: Shield,
-      title: 'OS Content Protection API',
-      headline: 'Platform Display Affinity Exclusion',
+      title: 'Ephemeral In-Memory Processing',
+      headline: 'Zero Local Disk Persistence',
       description:
-        'Codia configures native operating system window display affinity (SetWindowDisplayAffinity with WDA_EXCLUDE on Windows & NSWindow.sharingType = .none on macOS). Standard desktop screen capture software receives the background buffer without Codia’s pixel layer.',
-      techSpec: 'Windows: WDA_EXCLUDE | macOS: NSWindowSharingNone',
+        'Codia keeps screen captures and transcription buffers strictly in volatile RAM during your active session, clearing temporary visual context immediately after generating your response.',
+      techSpec: 'Transient RAM Buffer · Local Privacy Controls',
     },
     {
       id: 'universal-cursor',
@@ -270,7 +270,7 @@ export function StealthComparison({ showHeader = false }: StealthComparisonProps
             }`}
           >
             <Eye className="w-4 h-4" />
-            <span>Candidate’s Screen (Your View)</span>
+            <span>Workspace HUD Active</span>
           </button>
 
           <button
@@ -294,7 +294,7 @@ export function StealthComparison({ showHeader = false }: StealthComparisonProps
             }`}
           >
             <EyeOff className="w-4 h-4" />
-            <span>Interviewer Stream (Excluded by OS)</span>
+            <span>Clean IDE View (HUD Hidden)</span>
           </button>
         </div>
       </motion.div>
@@ -310,8 +310,8 @@ export function StealthComparison({ showHeader = false }: StealthComparisonProps
         <ComparisonSlider
           sliderMode={activeTab}
           onModeChange={(mode) => setActiveTab(mode)}
-          leftLabel="Candidate Screen (HUD Active)"
-          rightLabel="Interviewer Stream (Window Excluded by OS Affinity)"
+          leftLabel="Workspace Screen (HUD Active)"
+          rightLabel="Clean IDE View (HUD Toggled Off)"
           leftContent={renderEditorBase(true)}
           rightContent={renderEditorBase(false)}
         />

@@ -27,9 +27,9 @@ export default function PreviewHeroPage() {
             </p>
           </div>
           <div className="p-6 rounded-2xl bg-white dark:bg-slate-900/40 border border-royal-border dark:border-slate-800 shadow-royal-sm">
-            <h3 className="text-sm font-mono text-blue-600 dark:text-blue-400 uppercase font-bold">Platform Stealth Protection</h3>
+            <h3 className="text-sm font-mono text-blue-600 dark:text-blue-400 uppercase font-bold">Workspace Display Privacy</h3>
             <p className="mt-2 text-sm text-royal-text-secondary dark:text-slate-400">
-              Content protection flags applied to application windows to prevent accidental screen share exposure.
+              Adjustable 10%–100% overlay opacity, instant hide shortcut, and ephemeral in-memory processing for your personal study workflow.
             </p>
           </div>
         </div>

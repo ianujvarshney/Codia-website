@@ -51,7 +51,7 @@ const SCENE_STEPS: SceneStep[] = [
     number: '01',
     label: 'Assembled UI',
     title: 'Complete Assembled Desktop Copilot',
-    subtitle: 'Unified floating HUD engineered with platform-level stealth and private API routing.',
+    subtitle: 'Unified floating HUD engineered with workspace overlay privacy and managed AI routing.',
     targetProgress: 0.08,
   },
   {
@@ -74,8 +74,8 @@ const SCENE_STEPS: SceneStep[] = [
     key: 'scene-4',
     number: '04',
     label: 'Settings Exploration',
-    title: 'Modular Preferences & Stealth Controls',
-    subtitle: 'Deep dive into Voice, Screen Capture protection, Gemini reasoning, and Appearance themes.',
+    title: 'Modular Preferences & Privacy Controls',
+    subtitle: 'Deep dive into Voice, Display Privacy, Gemini & Claude reasoning, and Appearance themes.',
     targetProgress: 0.76,
   },
   {
@@ -273,7 +273,7 @@ export function ExplodedShowcase({ onOpenDownload, className = '' }: ExplodedSho
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-900/80 border border-royal-lavender/40 backdrop-blur-md mb-2 shadow-lg shadow-black/40">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 <span className="text-[11px] font-mono font-medium tracking-wider text-royal-lavender uppercase">
-                  Platform Stealth Protection · Native Electron Desktop
+                  Private Workspace Copilot · Native Electron Desktop
                 </span>
               </div>
 

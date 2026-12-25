@@ -329,14 +329,14 @@ export default function DownloadPage() {
               </div>
             </div>
 
-            {/* Platform Content Protection Transparency Notice */}
+            {/* Platform Privacy & Transparency Notice */}
             <div className="mt-6 pt-4 border-t border-[#968BFF]/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#A5A9C5]">
               <span className="flex items-center gap-1.5 text-[#FEFEFF]">
                 <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-                OS Content Protection: SetWindowDisplayAffinity (Win) / NSWindowSharingNone (macOS)
+                Local-First Privacy: Ephemeral in-memory captures + local Whisper transcription
               </span>
               <span className="text-[#A5A9C5] font-mono text-[11px]">
-                Capture resistance is platform-dependent
+                Built for study, mock practice &amp; engineering calls
               </span>
             </div>
           </motion.div>

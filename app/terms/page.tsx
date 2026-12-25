@@ -45,14 +45,14 @@ export default function TermsPage() {
           <section className="space-y-3 text-sm text-[#A5A9C5] leading-relaxed">
             <h2 className="text-lg font-bold text-[#FEFEFF]">4. Acceptable Use</h2>
             <p>
-              You agree not to bypass quota limits, share account tokens, reverse-engineer license verification, or automate bulk requests against Codia endpoints. We reserve the right to suspend accounts involved in abuse or fraud.
+              Codia is designed strictly for interview preparation, mock practice, algorithmic study, and personal engineering meeting notes. You agree to comply with all applicable employer, academic, and assessment rules, and not to use the service to misrepresent work during prohibited proctored assessments, bypass quota limits, share account tokens, reverse-engineer license verification, or automate bulk requests against Codia endpoints. We reserve the right to suspend accounts involved in abuse or fraud.
             </p>
           </section>
 
           <section className="space-y-3 text-sm text-[#A5A9C5] leading-relaxed">
             <h2 className="text-lg font-bold text-[#FEFEFF]">5. Disclaimers</h2>
             <p>
-              AI outputs are provided &ldquo;as is&rdquo; without warranty of accuracy. Operating-system content protection flags depend on host OS APIs and third-party capture drivers and are not guaranteed under all hardware or virtual display configurations.
+              AI outputs are provided &ldquo;as is&rdquo; without warranty of accuracy. Local overlay opacity and workspace privacy preferences depend on host OS window managers and user configuration.
             </p>
           </section>
         </div>

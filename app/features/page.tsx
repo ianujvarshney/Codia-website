@@ -56,9 +56,9 @@ export default function FeaturesPage() {
               transition={{ duration: 0.65, delay: 0.1, ease: 'easeOut' }}
               className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#FEFEFF] tracking-tight leading-[1.12]"
             >
-              Engineered for High-Stakes{' '}
+              Engineered for Focused{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FEFEFF] via-[#968BFF] to-[#5F84FF]">
-                Technical Rounds.
+                Engineering & Practice.
               </span>
             </motion.h1>
 
@@ -123,10 +123,10 @@ export default function FeaturesPage() {
                 <span>View Release Status</span>
               </Link>
               <Link
-                href="/stealth"
+                href="/security"
                 className="px-6 py-3.5 rounded-xl text-sm font-semibold text-[#DFD9FF] hover:text-[#FEFEFF] bg-[#0D0F1B] border border-[#968BFF]/25 hover:border-[#968BFF] transition-all flex items-center gap-2 shadow-sm"
               >
-                <span>Inspect Content Protection</span>
+                <span>Inspect Privacy Architecture</span>
                 <ArrowRight className="w-4 h-4 text-[#968BFF]" />
               </Link>
             </div>

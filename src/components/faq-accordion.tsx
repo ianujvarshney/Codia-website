@@ -24,19 +24,19 @@ interface FaqItem {
 const FAQS: FaqItem[] = [
   {
     id: 'faq-screen-share',
-    question: 'Will the interviewer see Codia if I share my screen on Zoom, Google Meet, or Teams?',
-    category: 'Window Content Protection',
+    question: 'How does Codia keep my workspace clean and distraction-free?',
+    category: 'Workspace Privacy',
     answerText:
-      'Codia configures native operating system window display affinity (SetWindowDisplayAffinity with WDA_EXCLUDE on Windows, and NSWindow.sharingType = .none on macOS via Electron). When standard desktop video conferencing software (Zoom, Google Meet, Microsoft Teams) captures the screen, the operating system compositor omits Codia’s window layer. Note: protection is platform-dependent and does not apply to external HDMI capture cards, hypervisors, or physical cameras pointed at your display.',
-    technicalHighlight: 'OS Window Display Affinity: SetWindowDisplayAffinity(WDA_EXCLUDE) & NSWindow.sharingType = .none',
+      'Codia floats as a compact translucent overlay (10% to 100% opacity) anchored to the top of your display. You can toggle visibility anytime with Alt+H or Ctrl/Cmd+Shift+C, or turn on click-through mode with Alt+A so mouse clicks go straight to your code editor.',
+    technicalHighlight: 'Adjustable Opacity (10%–100%) + Instant Toggle (Ctrl/Cmd+Shift+C)',
   },
   {
     id: 'faq-cursor',
-    question: 'Does Codia change my mouse cursor or show hover indicators?',
-    category: 'Cursor Styling',
+    question: 'Does Codia change my mouse cursor or interrupt IDE focus?',
+    category: 'Cursor & Focus',
     answerText:
-      'No. In conventional web apps or overlay tools, hovering over buttons morphs your cursor from the standard arrow into a pointing hand or I-beam text cursor—which can be noticeable during live screen sharing. Codia enforces the standard default arrow cursor across all HUD controls, interactive pills, and buttons to maintain visual consistency.',
-    technicalHighlight: 'Consistent Default Cursor: Avoids pointer-hand morphing on HUD surfaces',
+      'No. Codia preserves a clean default arrow cursor across its floating overlay controls and never hijacks your editor layout while you study algorithms, debug code, or review meeting notes.',
+    technicalHighlight: 'Consistent Default Cursor · Non-Intrusive HUD',
   },
   {
     id: 'faq-click-through',
@@ -56,10 +56,10 @@ const FAQS: FaqItem[] = [
   },
   {
     id: 'faq-shortcuts',
-    question: 'What shortcuts control Codia during the interview?',
+    question: 'What shortcuts control Codia during coding or practice sessions?',
     category: 'Keyboard Shortcuts',
     answerText:
-      'Codia is built with low-level global hotkeys so you never have to click buttons or leave your IDE during live rounds. All shortcuts can be customized in settings:',
+      'Codia is built with low-level global hotkeys so you can stay focused in your IDE without hunting through windows. All shortcuts can be customized in settings:',
     hasShortcutTable: true,
   },
 ];
@@ -137,7 +137,7 @@ export function FaqAccordion({ showHeader = false }: FaqAccordionProps) {
           >
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <HelpCircle className="w-3.5 h-3.5 text-[#968BFF]" />
-            <span>Candidate Questions Answered</span>
+            <span>Developer Questions Answered</span>
           </motion.div>
 
           <motion.h2

@@ -56,13 +56,13 @@ const PIPELINE_STAGES: PipelineStage[] = [
     metrics: [
       { label: 'Capture Latency', value: '<18 ms' },
       { label: 'Disk Footprint', value: '0 Bytes (RAM Only)' },
-      { label: 'Display Affinity', value: 'WDA_EXCLUDE' },
+      { label: 'Trigger Mode', value: 'Hotkey Only' },
       { label: 'Resolution', value: 'Native DPI' },
     ],
     bulletPoints: [
       'Captures code, diagrams, and constraints in 1 frame',
       'No disk writes—volatile memory wiped after analysis',
-      'Completely invisible to Zoom, Teams & Google Meet',
+      'Fits cleanly beside your IDE and meeting calls',
     ],
   },
   {
@@ -77,7 +77,7 @@ const PIPELINE_STAGES: PipelineStage[] = [
     badgeColor: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
     accentColor: '#10B981',
     description:
-      'Taps system audio loopback to transcribe interviewer questions in real time. Can run on a local whisper.cpp server (port 8178) on your local GPU/CPU with zero third-party audio API fees.',
+      'Captures desktop and meeting audio to transcribe spoken technical prompts in real time. Supports an optional local whisper.cpp server (port 8178) on your own hardware with zero third-party audio fees.',
     metrics: [
       { label: 'STT Architecture', value: 'Local whisper.cpp' },
       { label: 'Cloud Audio Fee', value: '$0 / Session' },
@@ -85,7 +85,7 @@ const PIPELINE_STAGES: PipelineStage[] = [
       { label: 'Latency', value: '<240 ms Streaming' },
     ],
     bulletPoints: [
-      'Separates interviewer voice from your microphone',
+      'Separates speaker audio from your microphone',
       'Optional local GPU whisper.cpp transcription',
       'Streaming phrase-level sentence completion',
     ],
@@ -97,7 +97,7 @@ const PIPELINE_STAGES: PipelineStage[] = [
     shortTitle: 'AI Synthesis',
     hotkey: 'Gemini / Claude API',
     icon: Cpu,
-    tagline: 'Candidate Resume-Grounded Synthesis',
+    tagline: 'Resume-Grounded Synthesis',
     badge: 'Direct Cloud BYOK',
     badgeColor: 'bg-[#5F84FF]/15 text-[#5F84FF] border-[#5F84FF]/30',
     accentColor: '#5F84FF',
@@ -409,7 +409,7 @@ export function PipelineInteractiveShowcase() {
                     </div>
 
                     <div className="p-2.5 rounded-lg bg-[#070913] text-[10px] text-[#A5A9C5] flex items-center justify-between">
-                      <span>OS Affinity: WDA_EXCLUDE</span>
+                      <span>Memory Mode: Transient RAM</span>
                       <span className="text-emerald-400 font-bold">0 Disk Writes Verified</span>
                     </div>
                   </div>
@@ -453,7 +453,7 @@ export function PipelineInteractiveShowcase() {
                     {/* Live Transcribed Speech Stream */}
                     <div className="p-3.5 rounded-xl bg-[#141727] border border-emerald-500/20 text-xs">
                       <span className="text-[10px] font-bold text-emerald-400 uppercase block mb-1">
-                        Transcribed Interviewer Prompt:
+                        Transcribed Discussion Prompt:
                       </span>
                       <p className="text-[#FEFEFF] font-sans leading-relaxed italic">
                         &ldquo;Can you explain why the monotonic deque gives you amortized O(N) time instead of O(N*K)?&rdquo;
@@ -577,9 +577,9 @@ dq.append(i)`}
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div>
-            <h5 className="font-bold text-[#FEFEFF]">Screen Share Stealth</h5>
+            <h5 className="font-bold text-[#FEFEFF]">Workspace Overlay Privacy</h5>
             <p className="text-[11px] text-[#A5A9C5] mt-0.5 font-sans">
-              OS display affinity excludes all HUD windows from video streams.
+              Adjustable 10%–100% opacity, Alt+A click-through &amp; instant toggle.
             </p>
           </div>
         </div>

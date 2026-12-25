@@ -94,7 +94,7 @@ export function InterviewScenarios({ showHeader = false }: InterviewScenariosPro
             transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="mt-4 text-base sm:text-lg text-[#A5A9C5] leading-relaxed"
           >
-            Whether your interviewer throws a Hard dynamic programming problem, a 100k RPS distributed system, or a behavioral leadership curveball, Codia provides instant, authoritative guidance.
+            Whether you are practicing a Hard dynamic programming problem, reviewing a 100k RPS distributed system, or rehearsing a behavioral leadership scenario, Codia provides instant, structured guidance.
           </motion.p>
         </div>
       )}
@@ -423,7 +423,7 @@ export function InterviewScenarios({ showHeader = false }: InterviewScenariosPro
 
             {/* Simulated Question & 4-Stage STAR Cards */}
             <div className="p-4 rounded-2xl bg-[#0D0F1B] border border-[#968BFF]/20 text-xs">
-              <span className="text-[10px] font-mono text-[#A5A9C5] uppercase block font-semibold">Simulated Interviewer Prompt:</span>
+              <span className="text-[10px] font-mono text-[#A5A9C5] uppercase block font-semibold">Practice Scenario Prompt:</span>
               <p className="text-[#FEFEFF] text-sm font-semibold mt-0.5 italic">
                 &ldquo;Tell me about a high-severity production outage you resolved under intense pressure.&rdquo;
               </p>

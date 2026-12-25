@@ -9,10 +9,9 @@ export function SiteFooter() {
 
   const productLinks = [
     { label: 'Features & Architecture', href: '/features' },
-    { label: 'Interview Specialization', href: '/how-it-works' },
-    { label: 'Stealth & Window Protection', href: '/stealth' },
+    { label: 'Practice & Workflows', href: '/how-it-works' },
     { label: 'Pricing & Plans', href: '/pricing' },
-    { label: 'Security Architecture', href: '/security' },
+    { label: 'Security & Privacy', href: '/security' },
     { label: 'Technical FAQ & Hotkeys', href: '/faq' },
     { label: 'Download Desktop Client', href: '/download' },
   ];
@@ -21,7 +20,7 @@ export function SiteFooter() {
     { label: 'Capture & OCR', key: 'Ctrl+Shift+S' },
     { label: 'Voice Listening', key: 'Ctrl+Space' },
     { label: 'Send / Assist', key: 'Ctrl+Enter' },
-    { label: 'Panic Hide HUD', key: 'Ctrl+Shift+C' },
+    { label: 'Toggle HUD Overlay', key: 'Ctrl+Shift+C' },
     { label: 'Mouse Click-Through', key: 'Alt+A' },
   ];
 
@@ -36,7 +35,7 @@ export function SiteFooter() {
               <span className="font-bold tracking-tight text-[#FEFEFF] text-lg">Codia</span>
             </Link>
             <p className="text-xs text-[#A5A9C5] leading-relaxed max-w-xs">
-              Private AI desktop assistant engineered for live technical interviews, algorithmic rounds, and system design meetings.
+              Private AI desktop copilot engineered for coding practice, mock interview preparation, technical study, and engineering meeting notes.
             </p>
             <div className="flex items-center gap-2 text-[11px] font-mono text-[#A5A9C5]">
               <span className="w-2 h-2 rounded-full bg-emerald-400" />
@@ -75,7 +74,7 @@ export function SiteFooter() {
           <div>
             <h4 className="text-xs font-mono uppercase tracking-wider text-[#968BFF] mb-4 font-semibold">Platform Transparency</h4>
             <p className="text-xs text-[#A5A9C5] leading-relaxed">
-              Codia utilizes operating-system content protection flags (<code className="text-[#DFD9FF] bg-[#141727] border border-[#968BFF]/20 px-1 py-0.5 rounded">SetWindowDisplayAffinity</code> on Windows / <code className="text-[#DFD9FF] bg-[#141727] border border-[#968BFF]/20 px-1 py-0.5 rounded">NSWindowSharingNone</code> on macOS). Content protection effectiveness varies by host OS configuration and capture hardware. Managed Cloud AI requests (Gemini &amp; Claude) are authenticated and metered via CodiaBackend.
+              Codia runs natively on desktop with transient in-memory screen analysis, optional local Whisper transcription, and encrypted TLS 1.3 requests to Gemini and Claude via CodiaBackend. Designed strictly for study, mock preparation, and personal workspace productivity.
             </p>
           </div>
         </div>

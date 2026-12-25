@@ -38,7 +38,7 @@ function HeroLoadingPlaceholder({ onOpenDownload }: { onOpenDownload?: () => voi
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#141727]/90 border border-[#968BFF]/25 backdrop-blur-md mb-3 sm:mb-4 shadow-xl">
           <span className={`w-2 h-2 rounded-full bg-emerald-400 ${reducedMotion ? '' : 'animate-pulse'}`} />
           <span className="text-xs font-mono font-medium tracking-wider text-[#968BFF] uppercase">
-            Platform Stealth Protection · Native Electron Desktop
+            Private Workspace Copilot · Native Electron Desktop
           </span>
         </div>
 
@@ -52,7 +52,7 @@ function HeroLoadingPlaceholder({ onOpenDownload }: { onOpenDownload?: () => voi
 
         {/* Subtitle */}
         <p className="mt-2.5 sm:mt-3 text-xs sm:text-sm lg:text-base text-[#A5A9C5] max-w-2xl leading-relaxed">
-          Four native floating interfaces seamlessly synchronized across your desktop workflow. Powered by local audio processing, private cloud API routing, and platform-level content protection.
+          Four native floating interfaces seamlessly synchronized across your desktop workflow. Powered by local audio processing, private cloud API routing, and adjustable overlay privacy controls.
         </p>
 
         {/* Action Buttons */}

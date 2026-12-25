@@ -201,7 +201,7 @@ function performUnitOfWork(unitOfWork: Fiber): void {
     icon: Sparkles,
     tag: 'PROACTIVE COPILOT',
     latency: '130ms',
-    title: 'Senior Follow-Up Questions to Impress the Interviewer',
+    title: 'Senior Follow-Up Questions for Deeper Architecture Review',
     content: {
       type: 'assist',
       counterQuestions: [

@@ -18,8 +18,8 @@ interface ComparisonSliderProps {
 export function ComparisonSlider({
   leftContent,
   rightContent,
-  leftLabel = "Candidate's Screen (Your View)",
-  rightLabel = "Interviewer's Stream (Zoom / Meet)",
+  leftLabel = "Workspace Screen (HUD Active)",
+  rightLabel = "Clean IDE View (HUD Hidden)",
   initialPosition = 50,
   className = '',
   sliderMode = 'split',
@@ -150,13 +150,13 @@ export function ComparisonSlider({
       {/* Touch / Desktop Drag Range Feedback */}
       <div className="mt-3 flex items-center justify-between text-[11px] font-mono text-[#A5A9C5] px-2">
         <span className="flex items-center gap-1 text-[#968BFF] font-semibold">
-          ◀ Candidate Screen (HUD Visible)
+          ◀ Workspace Screen (HUD Visible)
         </span>
         <span className="text-[#7C809E] hidden sm:inline">
-          {Math.round(sliderPosition)}% Candidate | {100 - Math.round(sliderPosition)}% Interviewer
+          {Math.round(sliderPosition)}% HUD View | {100 - Math.round(sliderPosition)}% Clean IDE
         </span>
         <span className="flex items-center gap-1 text-emerald-400 font-semibold">
-          Interviewer Stream (100% Invisible) ▶
+          Clean IDE View (HUD Hidden) ▶
         </span>
       </div>
     </div>

@@ -25,8 +25,8 @@ export const SETTINGS_CATEGORIES: SettingsCategoryItem[] = [
   },
   {
     id: 'stealth',
-    title: 'Screen & Sharing',
-    subtitle: 'Screen capture, display',
+    title: 'Display & Privacy',
+    subtitle: 'Opacity, overlay, controls',
     icon: Monitor,
     iconBg: 'bg-emerald-500/20 border-emerald-500/40',
     iconColor: 'text-emerald-400',

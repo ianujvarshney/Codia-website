@@ -59,7 +59,7 @@ export const CALLOUT_DEFINITIONS: ExplodedCallout[] = [
     side: 'left',
     targetComponent: 'settings-bar',
     badge: 'Preferences',
-    description: 'System configurations, hotkeys, and platform-level stealth controls.',
+    description: 'System configurations, hotkeys, and workspace privacy controls.',
   },
   {
     id: 'settings-cards',

@@ -42,7 +42,7 @@ export function PrivacyAndProtection() {
             transition={{ duration: 0.7, delay: 0.4 }}
             className="mt-4 text-base sm:text-lg text-[#A5A9C5] leading-relaxed"
           >
-            We believe in complete architectural transparency. Codia employs standard OS-level protection mechanisms and ephemeral memory processing without making impossible security claims.
+            We believe in complete architectural transparency. Codia uses ephemeral in-memory processing, local speech options, and user-triggered hotkeys without invasive background tracking.
           </motion.p>
         </div>
 
@@ -60,13 +60,13 @@ export function PrivacyAndProtection() {
               <div className="w-10 h-10 rounded-xl bg-[#0D0F1B] border border-[#968BFF]/25 flex items-center justify-center text-[#968BFF] mb-5 shadow-sm">
                 <Lock className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-semibold text-[#FEFEFF]">OS-Level Content Protection</h3>
+              <h3 className="text-lg font-semibold text-[#FEFEFF]">Workspace Display Privacy</h3>
               <p className="mt-2.5 text-xs sm:text-sm text-[#A5A9C5] leading-relaxed">
-                Applies Electron <code className="text-[#968BFF] text-xs bg-[#0D0F1B] border border-[#968BFF]/20 px-1 py-0.5 rounded">setContentProtection(true)</code> to all floating windows. On Windows, this sets <code className="text-[#FEFEFF] text-xs">WDA_EXCLUDEFROMCAPTURE</code>; on macOS, it sets <code className="text-[#FEFEFF] text-xs">NSWindowSharingNone</code>.
+                Keeps your personal notes, adjustable 10%–100% glass overlay opacity, click-through passthrough (<code className="text-[#968BFF] text-xs bg-[#0D0F1B] border border-[#968BFF]/20 px-1 py-0.5 rounded">Alt+A</code>), and instant collapse (<code className="text-[#FEFEFF] text-xs">Ctrl+Shift+C</code>) clean across calls and study sessions.
               </p>
             </div>
             <div className="mt-6 pt-4 border-t border-[#968BFF]/15 text-xs font-mono text-[#A5A9C5]">
-              Platform Dependent · Native Window Flags
+              Adjustable Opacity · Workspace Controls
             </div>
           </motion.div>
 
@@ -104,13 +104,13 @@ export function PrivacyAndProtection() {
               <div className="w-10 h-10 rounded-xl bg-[#0D0F1B] border border-amber-500/30 flex items-center justify-center text-amber-400 mb-5 shadow-sm">
                 <AlertTriangle className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-semibold text-[#FEFEFF]">Documented Hardware Boundaries</h3>
+              <h3 className="text-lg font-semibold text-[#FEFEFF]">Intentional User-Triggered Design</h3>
               <p className="mt-2.5 text-xs sm:text-sm text-[#A5A9C5] leading-relaxed">
-                Window exclusion applies strictly to OS desktop compositor capture APIs (Zoom, Meet, Teams). It does not block hardware capture cards (HDMI passthrough devices), VM hypervisors, or physical external lenses pointed at your display.
+                Codia is built strictly for coding practice, technical prep, and engineering meeting notes. Vision capture and speech listening activate only when explicitly triggered by user hotkeys—never silently in the background.
               </p>
             </div>
             <div className="mt-6 pt-4 border-t border-[#968BFF]/15 text-xs font-mono text-[#A5A9C5]">
-              Transparent Engineering · Zero False Claims
+              Transparent Engineering · Study &amp; Meetings
             </div>
           </motion.div>
         </div>
@@ -128,7 +128,7 @@ export function PrivacyAndProtection() {
               <EyeOff className="w-4 h-4" />
             </div>
             <span className="text-[#A5A9C5]">
-              Want full details on OS window display affinity, encrypted local storage, and data privacy?
+              Want full details on local Whisper processing, encrypted API routing, and data privacy?
             </span>
           </div>
           <Link

@@ -45,7 +45,6 @@ export function SiteNavbar({ onOpenDownload }: SiteNavbarProps) {
 
   const navLinks = [
     { label: 'Features', href: '/features' },
-    { label: 'Stealth', href: '/stealth' },
     { label: 'How It Works', href: '/how-it-works' },
     { label: 'Pricing', href: '/pricing' },
     { label: 'Security', href: '/security' },

@@ -38,13 +38,13 @@ interface ComparisonFeatureRow {
 const COMPARISON_ROWS: ComparisonFeatureRow[] = [
   {
     id: 'content-protection',
-    featureName: 'OS Window Content Protection',
+    featureName: 'Workspace Overlay Privacy',
     tooltip:
-      'Codia configures native OS window display affinity (SetWindowDisplayAffinity on Windows / NSWindowSharingNone on macOS) to omit its interface from standard desktop screen capture software. Normal browser windows and apps are captured on stream.',
-    codia: { status: 'yes', label: 'Excluded via OS API', sublabel: 'SetWindowDisplayAffinity' },
-    browserCopilot: { status: 'no', label: 'Captured on Screen' },
-    dualMonitor: { status: 'warning', label: 'Physical Display Only' },
-    chatGpt: { status: 'no', label: 'Captured on Stream' },
+      'Codia provides customizable overlay translucency (10%–100%), instant visibility toggle (Ctrl/Cmd+Shift+C), and ephemeral in-memory processing so prompts stay private on your device.',
+    codia: { status: 'yes', label: '10%–100% Opacity', sublabel: 'Ephemeral In-Memory' },
+    browserCopilot: { status: 'no', label: 'Browser History Logged' },
+    dualMonitor: { status: 'warning', label: 'Full Screen Clutter' },
+    chatGpt: { status: 'no', label: 'Cloud Chat Log' },
   },
   {
     id: 'top-dock-placement',
@@ -78,7 +78,7 @@ const COMPARISON_ROWS: ComparisonFeatureRow[] = [
   },
   {
     id: 'resume-injection',
-    featureName: 'Candidate Resume Context Injection',
+    featureName: 'Personal Resume Context Grounding',
     tooltip:
       'Locally parses PDF/DOCX resumes (via mammoth/pdf-parse) and injects your authentic career projects into prompt context for relevant behavioral responses.',
     codia: { status: 'yes', label: 'Local File Parsing', sublabel: 'PDF / DOCX Ingestion' },

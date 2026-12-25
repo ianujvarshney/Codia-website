@@ -126,20 +126,20 @@ export default function SecurityPage() {
               <div className="p-4 rounded-xl bg-[#0D0F1B] border border-[#968BFF]/15">
                 <div className="flex items-center gap-2 text-[#FEFEFF] font-semibold mb-2">
                   <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>OS Window Affinity</span>
+                  <span>Workspace Overlay Privacy</span>
                 </div>
                 <p className="text-[#A5A9C5] font-sans text-[11px] leading-relaxed">
-                  Electron’s <code className="text-[#968BFF] font-mono">setContentProtection(true)</code> sets <code className="text-[#968BFF] font-mono">WDA_EXCLUDE</code> on Windows and <code className="text-[#968BFF] font-mono">NSWindowSharingNone</code> on macOS, which hides windows from standard desktop screen-share software.
+                  Adjust overlay translucency from <code className="text-[#968BFF] font-mono">10%–100%</code> or toggle visibility anytime with <code className="text-[#968BFF] font-mono">Alt+A</code> so your desktop stays clutter-free during focus and review sessions.
                 </p>
               </div>
 
               <div className="p-4 rounded-xl bg-[#0D0F1B] border border-[#968BFF]/15">
                 <div className="flex items-center gap-2 text-amber-300 font-semibold mb-2">
                   <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>Capture Boundaries</span>
+                  <span>Responsible Use Boundary</span>
                 </div>
                 <p className="text-[#A5A9C5] font-sans text-[11px] leading-relaxed">
-                  OS display affinity does not prevent capture by physical external HDMI splitters, external capture cards, virtual machine hypervisors, or physical cameras pointed at your display.
+                  Codia is built for technical preparation, coding study, mock practice, and engineering meeting notes. Users are responsible for complying with applicable employer, academic, and assessment policies.
                 </p>
               </div>
             </div>
@@ -171,10 +171,10 @@ export default function SecurityPage() {
                 <span>Download Client</span>
               </Link>
               <Link
-                href="/stealth"
+                href="/features"
                 className="px-6 py-3.5 rounded-xl text-sm font-semibold text-[#DFD9FF] hover:text-[#FEFEFF] bg-[#0D0F1B] border border-[#968BFF]/25 hover:border-[#968BFF] transition-all flex items-center gap-2 shadow-sm"
               >
-                <span>Stealth Breakdown</span>
+                <span>Explore Features</span>
                 <ArrowRight className="w-4 h-4 text-[#968BFF]" />
               </Link>
             </div>
