@@ -15,9 +15,10 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/faq`,
     images: [
       {
-        url: '/app-icon.png',
-        width: 512,
-        height: 512,
+        url: `${SITE_URL}/codia-christmas-og.jpg?v=xmas26`,
+        type: 'image/jpeg',
+        width: 1200,
+        height: 628,
         alt: 'Codia Frequently Asked Questions',
       },
     ],
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
     title: 'FAQ & Global Hotkeys — Technical Prep & Copilot Questions | Codia AI',
     description:
       'Frequently asked questions about Codia: workspace overlay privacy, cursor behavior, mouse click-through mode, resume grounding, and global keyboard shortcuts.',
-    images: ['/app-icon.png'],
+    images: [`${SITE_URL}/codia-christmas-og.jpg?v=xmas26`],
   },
 };
 

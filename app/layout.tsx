@@ -35,24 +35,26 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: SITE_URL,
     siteName: 'Codia',
-    title: 'Codia — AI Desktop Copilot · Holiday Kickstart (5 Free Qs)',
+    title: 'Merry Christmas! Codia — AI Desktop Copilot (5 Free Qs)',
     description:
       'Start 2027 coding prep with 5 Free Questions (no card needed). Real-time screen study, Big-O explanations & local Whisper voice notes.',
     images: [
       {
-        url: '/codia-og.png?v=2027',
+        url: `${SITE_URL}/codia-christmas-og.jpg?v=xmas26`,
+        secureUrl: `${SITE_URL}/codia-christmas-og.jpg?v=xmas26`,
+        type: 'image/jpeg',
         width: 1200,
         height: 628,
-        alt: 'Codia AI Desktop Copilot',
+        alt: 'Merry Christmas — Codia AI Desktop Copilot',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Codia — AI Desktop Copilot · Holiday Kickstart (5 Free Qs)',
+    title: 'Merry Christmas! Codia — AI Desktop Copilot (5 Free Qs)',
     description:
       'Start 2027 coding prep with 5 Free Questions (no card needed). Real-time screen study, Big-O explanations & local Whisper voice notes.',
-    images: ['/codia-og.png?v=2027'],
+    images: [`${SITE_URL}/codia-christmas-og.jpg?v=xmas26`],
   },
   robots: {
     index: true,

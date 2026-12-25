@@ -15,9 +15,10 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/how-it-works`,
     images: [
       {
-        url: '/app-icon.png',
-        width: 512,
-        height: 512,
+        url: `${SITE_URL}/codia-christmas-og.jpg?v=xmas26`,
+        type: 'image/jpeg',
+        width: 1200,
+        height: 628,
         alt: 'How Codia Works — Technical Prep & Coding Copilot',
       },
     ],
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
     title: 'How It Works — Technical Practice & Study Pipeline | Codia AI',
     description:
       'Understand how Codia structures real-time study assistance, mock practice, algorithmic DSA explanations, system design breakdowns, and meeting recaps.',
-    images: ['/app-icon.png'],
+    images: [`${SITE_URL}/codia-christmas-og.jpg?v=xmas26`],
   },
 };
 
