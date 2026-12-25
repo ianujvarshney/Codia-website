@@ -1,58 +1,13 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
-import dynamic from 'next/dynamic';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { Layers, Terminal, Sparkles, MessageSquare, Zap, Shield, FileText } from 'lucide-react';
-import { useReducedMotion } from '@/hooks/useReducedMotion';
-import { useGSAP } from '@/lib/gsap-register';
-import { ScrollTrigger } from '@/lib/gsap-register';
-
-// Dynamically import the 3D Product Architecture stage
-const ProductArchitecture3D = dynamic(
-  () => import('../3d/architecture/ProductArchitecture3D').then((mod) => mod.ProductArchitecture3D),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="w-full h-[460px] sm:h-[540px] lg:h-[620px] rounded-3xl bg-royal-highlight/50 dark:bg-slate-950/40 border border-royal-border dark:border-slate-800 flex items-center justify-center">
-        <div className="flex flex-col items-center gap-2">
-          <div className="w-6 h-6 border-2 border-royal-indigo dark:border-codia-cyan border-t-transparent rounded-full animate-spin" />
-          <span className="text-xs font-mono text-royal-text-secondary dark:text-slate-400">Loading 3D Architecture...</span>
-        </div>
-      </div>
-    ),
-  }
-);
+import { Layers, Terminal, Zap, FileText } from 'lucide-react';
+import { ProductArchitecture2D } from './ProductArchitecture2D';
 
 export function ProductIntroduction() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const reducedMotion = useReducedMotion();
-
-  useGSAP(
-    () => {
-      if (typeof window === 'undefined' || reducedMotion || !containerRef.current) return;
-
-      const trigger = ScrollTrigger.create({
-        trigger: containerRef.current,
-        start: 'top 85%',
-        end: 'bottom 20%',
-        scrub: 1.0,
-        onUpdate: (self) => {
-          setScrollProgress(self.progress);
-        },
-      });
-
-      return () => {
-        trigger.kill();
-      };
-    },
-    { scope: containerRef, dependencies: [reducedMotion] }
-  );
-
   return (
     <section
-      ref={containerRef}
       id="introduction"
       className="relative py-20 sm:py-28 bg-[#0D0F1B] text-[#FEFEFF] overflow-hidden border-t border-[#968BFF]/15 transition-colors duration-300"
     >
@@ -60,15 +15,15 @@ export function ProductIntroduction() {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[500px] bg-gradient-to-r from-[#968BFF]/15 via-[#5F84FF]/10 to-transparent blur-[140px] pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* 1. PRIMARY CINEMATIC FOCUS: Large 3D Architecture Visual Appears First */}
+        {/* 1. Interactive 2D Four-Window Architecture Visual */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.94, y: 30 }}
-          whileInView={{ opacity: 1, scale: 1, y: 0 }}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
+          transition={{ duration: 0.65, ease: 'easeOut' }}
           className="mb-14 sm:mb-18"
         >
-          <ProductArchitecture3D scrollProgress={scrollProgress} />
+          <ProductArchitecture2D />
         </motion.div>
 
         {/* 2. Visual Hierarchy Step 2 & 3: Heading and Subtitle Reveal Afterward */}
