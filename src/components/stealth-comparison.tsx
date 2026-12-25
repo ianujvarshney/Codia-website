@@ -234,9 +234,9 @@ export function StealthComparison({ showHeader = false }: StealthComparisonProps
             transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="text-3xl sm:text-5xl font-extrabold text-[#FEFEFF] tracking-tight leading-[1.15]"
           >
-            Window Protection on{' '}
+            Overlay Control in{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FEFEFF] via-[#968BFF] to-[#5F84FF]">
-              Standard Screen Shares.
+              Focused Desktop Sessions.
             </span>
           </motion.h2>
 
@@ -247,7 +247,7 @@ export function StealthComparison({ showHeader = false }: StealthComparisonProps
             transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="mt-4 text-base sm:text-lg text-[#A5A9C5] leading-relaxed"
           >
-            Operating system window display affinity instructs video conference software to omit Codia’s floating interfaces. You see real-time suggestions; meeting attendees see only your clean desktop.
+            Switch smoothly between an active floating study HUD and an unobstructed IDE view with Alt+A click-through mode and instant HUD toggle shortcuts.
           </motion.p>
         </div>
       )}

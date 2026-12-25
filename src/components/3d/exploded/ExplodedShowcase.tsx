@@ -550,7 +550,7 @@ export function ExplodedShowcase({ onOpenDownload, className = '' }: ExplodedSho
               Unified System Reassembled
             </h4>
             <p className="text-xs text-slate-300 mt-1">
-              Ready for high-stakes technical interviews with zero screen-share detection.
+              Ready for focused technical preparation, coding practice, and engineering discussions.
             </p>
             <button
               type="button"

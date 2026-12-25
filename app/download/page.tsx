@@ -162,7 +162,7 @@ export default function DownloadPage() {
               transition={{ duration: 0.65, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="mt-6 flex flex-wrap items-center justify-center gap-2"
             >
-              {['Windows 10 / 11 (64-bit)', 'Screen-Share Protected', 'Cloud Synced History', 'Signed Entitlements'].map((tag) => (
+              {['Windows 10 / 11 (64-bit)', 'Private Workspace HUD', 'Cloud Synced History', 'Signed Entitlements'].map((tag) => (
                 <span
                   key={tag}
                   className="px-3.5 py-1 rounded-full text-xs font-mono bg-[#141727]/80 border border-[#968BFF]/20 text-[#DFD9FF] shadow-sm"

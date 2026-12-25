@@ -273,7 +273,7 @@ export function InteractiveTransforms() {
         <div className="flex items-center gap-2 self-start md:self-auto">
           <span className="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/40 flex items-center gap-1.5 text-xs font-semibold font-mono">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            Screen-Share Protected
+            Private Workspace Active
           </span>
         </div>
       </div>

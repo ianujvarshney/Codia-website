@@ -132,7 +132,7 @@ const PIPELINE_STAGES: PipelineStage[] = [
       { label: 'Gaze Alignment', value: '<0.8° Focal Line' },
       { label: 'Click-Through', value: 'Alt+A Passthrough' },
       { label: 'Output Structure', value: 'Verbal + Code' },
-      { label: 'Screen Protection', value: '100% Invisible' },
+      { label: 'Overlay Privacy', value: '10%–100% Opacity' },
     ],
     bulletPoints: [
       'Concise verbal bullets engineered for natural speech',
@@ -548,7 +548,7 @@ dq.append(i)`}
 
                     <div className="p-2.5 rounded-lg bg-[#070913] text-[10px] text-[#A5A9C5] flex items-center justify-between">
                       <span className="text-[#968BFF]">Shortcut: Alt + A (Toggle Click-Through)</span>
-                      <span className="text-emerald-400 font-bold">Screen Share Protected</span>
+                      <span className="text-emerald-400 font-bold">Private Workspace Active</span>
                     </div>
                   </div>
                 )}
