@@ -15,19 +15,20 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/pricing`,
     images: [
       {
-        url: '/app-icon.png',
-        width: 512,
-        height: 512,
-        alt: 'Codia Pricing & BYOK Economics',
+        url: `${SITE_URL}/codia-christmas-og.jpg?v=xmas26`,
+        type: 'image/jpeg',
+        width: 1200,
+        height: 628,
+        alt: 'Codia Pricing & Plans',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Pricing & AI Usage Economics — Bring Your Own Key | Codia AI',
+    title: 'Pricing & AI Usage Economics — Free Trial, Pro & Team | Codia AI',
     description:
-      'Codia desktop client is free to use with your own API credentials. Transparent usage economics with direct Gemini and Claude cloud API billing and optional local Whisper compute.',
-    images: ['/app-icon.png'],
+      'Start free with 5 AI questions (no credit card needed) or upgrade to Codia Pro & Team with managed Gemini and Claude routing plus local Whisper speech transcription.',
+    images: [`${SITE_URL}/codia-christmas-og.jpg?v=xmas26`],
   },
 };
 

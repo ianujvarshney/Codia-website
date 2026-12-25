@@ -15,9 +15,10 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/download`,
     images: [
       {
-        url: '/app-icon.png',
-        width: 512,
-        height: 512,
+        url: `${SITE_URL}/codia-christmas-og.jpg?v=xmas26`,
+        type: 'image/jpeg',
+        width: 1200,
+        height: 628,
         alt: 'Download Codia Desktop Client',
       },
     ],
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
     title: 'Download Codia Desktop Client — Windows & macOS | Codia AI',
     description:
       'Download the Codia desktop assistant for Windows and macOS. Track official release package availability or build directly from the source repository.',
-    images: ['/app-icon.png'],
+    images: [`${SITE_URL}/codia-christmas-og.jpg?v=xmas26`],
   },
 };
 

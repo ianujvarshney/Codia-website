@@ -15,9 +15,10 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/features`,
     images: [
       {
-        url: '/app-icon.png',
-        width: 512,
-        height: 512,
+        url: `${SITE_URL}/codia-christmas-og.jpg?v=xmas26`,
+        type: 'image/jpeg',
+        width: 1200,
+        height: 628,
         alt: 'Codia Features — Desktop Architecture',
       },
     ],
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
     title: 'Features — Multimodal Vision, Dual Speech & HUD Transforms | Codia AI',
     description:
       "Explore Codia's modular AI engine: dual speech audio pipelines, direct multimodal vision analysis, and 8 one-tap adaptive answer transforms.",
-    images: ['/app-icon.png'],
+    images: [`${SITE_URL}/codia-christmas-og.jpg?v=xmas26`],
   },
 };
 
