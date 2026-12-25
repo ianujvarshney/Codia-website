@@ -70,7 +70,7 @@ export function FinalDownloadCta({ onOpenDownload }: FinalDownloadCtaProps) {
               className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl font-semibold text-sm transition-all active:scale-95 cursor-pointer bg-gradient-to-r from-[#968BFF] to-[#5F84FF] text-white shadow-[0_4px_25px_-2px_rgba(150,139,255,0.5)] hover:shadow-[0_8px_32px_-2px_rgba(150,139,255,0.7)] hover:brightness-110"
             >
               <Download className="w-4 h-4" />
-              <span>Download for Windows (x64)</span>
+              <span>Download Free for Windows (5 Free Qs)</span>
             </button>
 
             <button
@@ -79,7 +79,7 @@ export function FinalDownloadCta({ onOpenDownload }: FinalDownloadCtaProps) {
               className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl font-medium text-sm backdrop-blur-sm transition-all cursor-pointer bg-[#0D0F1B] text-[#DFD9FF] border border-[#968BFF]/25 hover:border-[#968BFF] hover:text-[#FEFEFF]"
             >
               <Apple className="w-4 h-4 text-[#968BFF]" />
-              <span>Download for macOS (DMG)</span>
+              <span>macOS (.dmg Coming Soon)</span>
             </button>
           </motion.div>
 
