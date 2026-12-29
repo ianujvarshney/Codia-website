@@ -48,7 +48,7 @@ export default function PricingPage() {
             >
               Start Free.{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FEFEFF] via-[#968BFF] to-[#5F84FF]">
-                Scale Your Interviews.
+                Scale Your Prep &amp; Practice.
               </span>
             </motion.h1>
 

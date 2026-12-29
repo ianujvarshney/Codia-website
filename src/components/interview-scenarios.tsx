@@ -71,7 +71,7 @@ export function InterviewScenarios({ showHeader = false }: InterviewScenariosPro
           >
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <Sparkles className="w-3.5 h-3.5 text-[#968BFF]" />
-            <span>Tailored Interview Modes</span>
+            <span>Tailored Mock Practice Modes</span>
           </motion.div>
 
           <motion.h2
@@ -81,7 +81,7 @@ export function InterviewScenarios({ showHeader = false }: InterviewScenariosPro
             transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="text-3xl sm:text-5xl font-extrabold text-[#FEFEFF] tracking-tight leading-[1.15]"
           >
-            Tuned for Every Round.{' '}
+            Tuned for Every Practice Session.{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FEFEFF] via-[#968BFF] to-[#5F84FF]">
               From DSA to Staff Leadership.
             </span>

@@ -14,7 +14,7 @@ const STEPS = [
     color: 'text-[#968BFF]',
     bgColor: 'bg-[#141727] border-[#968BFF]/30',
     description:
-      'When triggered, Electron desktopCapturer captures the screen into an in-memory raw PNG buffer. It bypasses OCR entirely, routing the visual frame directly to your configured cloud vision model.',
+      'When triggered, Electron desktopCapturer captures the screen into an in-memory raw PNG buffer and routes the visual frame directly to your configured cloud vision model without local OCR.',
     technicalDetail: 'In-memory PNG buffer · Direct cloud vision stream',
   },
   {
@@ -25,7 +25,7 @@ const STEPS = [
     color: 'text-emerald-400',
     bgColor: 'bg-[#141727] border-emerald-500/30',
     description:
-      'Transcribes interview questions via optional local Whisper (whisper.cpp HTTP server on 127.0.0.1:8178, requiring separate binary & model setup) or Azure Speech SDK. Audio transcription is processed locally before text prompts are sent to cloud AI.',
+      'Transcribes mock practice prompts and engineering call audio via optional local Whisper (whisper.cpp HTTP server on 127.0.0.1:8178, requiring separate binary & model setup) or Azure Speech SDK. Audio transcription is processed locally before text prompts are sent to cloud AI.',
     technicalDetail: 'Local Whisper STT · Speech transcription only',
   },
   {

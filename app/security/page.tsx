@@ -133,13 +133,13 @@ export default function SecurityPage() {
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#0D0F1B] border border-[#968BFF]/15">
+              <div className="p-4 rounded-xl bg-[#0D0F1B] border border-amber-500/25">
                 <div className="flex items-center gap-2 text-amber-300 font-semibold mb-2">
                   <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>Responsible Use Boundary</span>
+                  <span>Responsible Use &amp; Non-Concealment Boundary</span>
                 </div>
                 <p className="text-[#A5A9C5] font-sans text-[11px] leading-relaxed">
-                  Codia is built for technical preparation, coding study, mock practice, and engineering meeting notes. Users are responsible for complying with applicable employer, academic, and assessment policies.
+                  Codia is intended strictly for mock practice, interview preparation, algorithmic study, and engineering meeting notes, and is not permitted during proctored, recorded, or live assessments. Codia does not guarantee undetectability, does not conceal its use from interviewers or proctoring tools, and makes no claims of bypassing any assessment.
                 </p>
               </div>
             </div>

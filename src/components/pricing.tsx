@@ -47,7 +47,7 @@ const PRICING_TIERS: PricingTier[] = [
       { text: '5 Managed AI Q&A turns (Gemini or Claude)', highlight: true },
       { text: 'Zero API key setup — powered by Codia Cloud' },
       { text: '4-window desktop HUD + global hotkeys' },
-      { text: 'OS window content protection integration' },
+      { text: 'Adjustable 10%–100% workspace overlay opacity' },
       { text: 'One-click GitHub & Google authentication' },
       { text: 'Instant upgrade inside Settings > Account' },
     ],

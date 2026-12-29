@@ -45,7 +45,7 @@ const PERSONA_OPTIONS: Array<{
   {
     key: 'concise_bullets',
     title: 'Crisp Bullet Points',
-    desc: 'Fast-scanning bullets built for live interview glances.',
+    desc: 'Fast-scanning bullets built for rapid mock study review.',
   },
   {
     key: 'conversational',

@@ -115,27 +115,27 @@ export function PrivacyAndProtection() {
           </motion.div>
         </div>
 
-        {/* Operating Boundary Notice */}
+        {/* Operating Boundary & Assessment Policy Notice */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="p-5 rounded-2xl bg-[#141727]/80 border border-[#968BFF]/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs shadow-xl"
+          className="p-5 sm:p-6 rounded-2xl bg-[#141727]/90 border border-amber-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs shadow-xl"
         >
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-[#0D0F1B] border border-[#968BFF]/25 flex items-center justify-center text-[#968BFF] flex-shrink-0">
-              <EyeOff className="w-4 h-4" />
+          <div className="flex items-start gap-3">
+            <div className="w-8 h-8 rounded-lg bg-[#0D0F1B] border border-amber-500/35 flex items-center justify-center text-amber-400 flex-shrink-0 mt-0.5">
+              <AlertTriangle className="w-4 h-4" />
             </div>
-            <span className="text-[#A5A9C5]">
-              Want full details on local Whisper processing, encrypted API routing, and data privacy?
+            <span className="text-[#A5A9C5] leading-relaxed">
+              <strong className="text-[#FEFEFF]">Mock Practice &amp; Preparation Only:</strong> Codia&apos;s interview assistance features are intended strictly for mock practice and interview preparation, and are not permitted during proctored, recorded, or live assessments. Codia does not guarantee undetectability, does not conceal its use from interviewers or proctoring tools, and makes no claims of bypassing any assessment.
             </span>
           </div>
           <Link
-            href="/security"
-            className="text-[#968BFF] hover:underline font-mono text-xs whitespace-nowrap font-medium"
+            href="/terms"
+            className="text-[#968BFF] hover:underline font-mono text-xs whitespace-nowrap font-medium shrink-0"
           >
-            Security Architecture →
+            Read Terms &amp; Policy →
           </Link>
         </motion.div>
       </div>

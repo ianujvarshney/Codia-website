@@ -22,9 +22,9 @@ export default function TermsPage() {
           </div>
 
           <section className="space-y-3 text-sm text-[#A5A9C5] leading-relaxed">
-            <h2 className="text-lg font-bold text-[#FEFEFF]">1. Service Description</h2>
+            <h2 className="text-lg font-bold text-[#FEFEFF]">1. Service Description &amp; Intended Use</h2>
             <p>
-              Codia provides a desktop AI productivity and technical preparation application paired with authenticated Managed Cloud AI routing, speech transcription support, and screen analysis tools.
+              Codia provides a desktop AI productivity, mock practice, and technical study application paired with authenticated Managed Cloud AI routing, speech transcription support, and screen analysis tools. Codia&apos;s interview assistance features are intended strictly for <strong className="text-[#FEFEFF]">mock practice, interview preparation, algorithmic study, and personal engineering notes</strong>.
             </p>
           </section>
 
@@ -43,16 +43,22 @@ export default function TermsPage() {
           </section>
 
           <section className="space-y-3 text-sm text-[#A5A9C5] leading-relaxed">
-            <h2 className="text-lg font-bold text-[#FEFEFF]">4. Acceptable Use</h2>
+            <h2 className="text-lg font-bold text-[#FEFEFF]">4. Acceptable Use &amp; Assessment Policy</h2>
             <p>
-              Codia is designed strictly for interview preparation, mock practice, algorithmic study, and personal engineering meeting notes. You agree to comply with all applicable employer, academic, and assessment rules, and not to use the service to misrepresent work during prohibited proctored assessments, bypass quota limits, share account tokens, reverse-engineer license verification, or automate bulk requests against Codia endpoints. We reserve the right to suspend accounts involved in abuse or fraud.
+              Codia&apos;s interview-assistance and study features are intended <strong className="text-[#FEFEFF]">only for mock practice and interview preparation</strong>, and are <strong className="text-[#FEFEFF]">not permitted during proctored, recorded, or live assessments</strong>.
+            </p>
+            <p>
+              You agree to comply with all applicable employer, academic, hiring, and assessment policies, and not to use the service to cheat or misrepresent work during proctored, recorded, or live evaluations, bypass quota limits, share account tokens, reverse-engineer license verification, or automate bulk requests against Codia endpoints. We reserve the right to suspend or terminate accounts involved in policy violations, abuse, or fraud.
             </p>
           </section>
 
           <section className="space-y-3 text-sm text-[#A5A9C5] leading-relaxed">
-            <h2 className="text-lg font-bold text-[#FEFEFF]">5. Disclaimers</h2>
+            <h2 className="text-lg font-bold text-[#FEFEFF]">5. Disclaimers &amp; Non-Concealment Notice</h2>
+            <div className="p-4 rounded-xl bg-[#141727] border border-amber-500/35 text-[#DFD9FF]">
+              Codia <strong className="text-[#FEFEFF]">does not guarantee undetectability</strong>, <strong className="text-[#FEFEFF]">does not conceal its use from interviewers or proctoring tools</strong>, and <strong className="text-[#FEFEFF]">makes no claims of bypassing any assessment</strong>.
+            </div>
             <p>
-              AI outputs are provided &ldquo;as is&rdquo; without warranty of accuracy. Local overlay opacity and workspace privacy preferences depend on host OS window managers and user configuration.
+              AI outputs are provided &ldquo;as is&rdquo; without warranty of accuracy or fitness for a particular purpose. Local overlay opacity and workspace display preferences exist solely for personal study comfort and depend on host OS window managers and user configuration.
             </p>
           </section>
         </div>

@@ -77,7 +77,7 @@ export function StealthComparison({ showHeader = false }: StealthComparisonProps
   const codeLines = [
     { num: 1, text: 'class Solution:' },
     { num: 2, text: '    def longestPalindrome(self, s: str) -> str:' },
-    { num: 3, text: '        # Interview prompt: Find longest palindromic substring in O(N) time' },
+    { num: 3, text: '        # Practice prompt: Find longest palindromic substring in O(N) time' },
     { num: 4, text: '        if not s or len(s) < 2:' },
     { num: 5, text: '            return s' },
     { num: 6, text: '' },
@@ -224,7 +224,7 @@ export function StealthComparison({ showHeader = false }: StealthComparisonProps
           >
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <Shield className="w-3.5 h-3.5 text-[#968BFF]" />
-            <span>Screen Capture Display Affinity</span>
+            <span>Workspace Overlay Controls</span>
           </motion.div>
 
           <motion.h2
