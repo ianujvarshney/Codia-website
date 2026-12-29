@@ -74,13 +74,18 @@ export function SiteFooter() {
           <div>
             <h4 className="text-xs font-mono uppercase tracking-wider text-[#968BFF] mb-4 font-semibold">Platform Transparency</h4>
             <p className="text-xs text-[#A5A9C5] leading-relaxed">
-              Codia runs natively on desktop with transient in-memory screen analysis, optional local Whisper transcription, and encrypted TLS 1.3 requests to Gemini and Claude via CodiaBackend. Designed strictly for study, mock preparation, and personal workspace productivity.
+              Codia runs natively on desktop with transient in-memory screen analysis, optional local Whisper transcription, and encrypted TLS 1.3 requests to Gemini and Claude via CodiaBackend. Intended solely for mock practice, interview preparation, study, and personal notes.
             </p>
           </div>
         </div>
 
+        {/* Intended Use & Assessment Policy Disclaimer */}
+        <div className="mt-6 p-4 rounded-xl bg-[#141727]/80 border border-amber-500/25 text-[11px] text-[#A5A9C5] leading-relaxed">
+          <strong className="text-[#FEFEFF]">Intended Use &amp; Assessment Disclaimer:</strong> Codia&apos;s interview assistance features are intended solely for mock practice and interview preparation and are not permitted during proctored, recorded, or live assessments. Codia does not guarantee undetectability, does not conceal its use from interviewers or proctoring tools, and makes no claims of bypassing any assessment.
+        </div>
+
         {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#A5A9C5]">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#A5A9C5]">
           <div>
             &copy; {currentYear} Codia Technologies. All rights reserved.
           </div>

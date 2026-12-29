@@ -21,7 +21,7 @@ const CAPABILITIES = [
   },
   {
     icon: Code2,
-    title: 'Interview Brevity Engine',
+    title: 'Concise Prep Brevity Engine',
     badge: 'Prompt Optimization',
     description:
       'All verbal answers are strictly constrained to 2–4 sentences so you sound clear and conversational. Code solutions are output as clean, runnable, isolated blocks with Big-O analysis.',

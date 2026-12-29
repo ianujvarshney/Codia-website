@@ -40,9 +40,9 @@ export function FinalDownloadCta({ onOpenDownload }: FinalDownloadCtaProps) {
             transition={{ duration: 0.7, delay: 0.25 }}
             className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#FEFEFF]"
           >
-            Ready to Master Your Next{' '}
+            Ready to Accelerate Your{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FEFEFF] via-[#968BFF] to-[#5F84FF]">
-              Technical Interview?
+              Mock Practice &amp; Coding Prep?
             </span>
           </motion.h2>
 
@@ -53,7 +53,7 @@ export function FinalDownloadCta({ onOpenDownload }: FinalDownloadCtaProps) {
             transition={{ duration: 0.7, delay: 0.4 }}
             className="mt-4 text-base sm:text-lg text-[#A5A9C5] max-w-2xl mx-auto leading-relaxed"
           >
-            Download the native Electron client. Zero complex configuration, direct in-memory screen analysis, and four floating desktop windows.
+            Download the native Electron client for mock practice, interview preparation, and personal study workflows. Not permitted during proctored, recorded, or live assessments.
           </motion.p>
 
           {/* Primary Action Buttons */}

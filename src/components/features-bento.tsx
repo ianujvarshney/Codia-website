@@ -322,7 +322,7 @@ export function FeaturesBento({ showHeader = false }: FeaturesBentoProps) {
               Dual Operational Modes
             </h3>
             <p className="text-xs text-[#A5A9C5] mt-2 leading-relaxed">
-              Toggle between high-speed interview sprint assistance and subtle executive meeting transcription with structured action items.
+              Toggle between high-speed mock practice assistance and subtle executive meeting transcription with structured action items.
             </p>
 
             {/* Mode Preview Display */}
@@ -330,7 +330,7 @@ export function FeaturesBento({ showHeader = false }: FeaturesBentoProps) {
               {dualMode === 'ask' ? (
                 <div className="space-y-1">
                   <span className="text-[10px] text-emerald-400 font-bold uppercase block font-mono">
-                    ⚡ Ask Mode (Live Interview Sprint):
+                    ⚡ Ask Mode (Mock Practice Sprint):
                   </span>
                   <p className="text-[#DFD9FF] text-[11px] leading-relaxed">
                     Concise verbal scripts, optimal algorithmic code blocks, and immediate Big-O space/time breakdown.

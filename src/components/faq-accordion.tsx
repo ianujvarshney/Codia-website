@@ -23,6 +23,14 @@ interface FaqItem {
 
 const FAQS: FaqItem[] = [
   {
+    id: 'faq-intended-use',
+    question: 'Can Codia be used during proctored, recorded, or live assessments?',
+    category: 'Intended Use Policy',
+    answerText:
+      'No. Codia’s interview assistance features are intended strictly for mock practice, interview preparation, algorithmic study, and personal engineering notes, and are not permitted during proctored, recorded, or live assessments. Codia does not guarantee undetectability, does not conceal its use from interviewers or proctoring tools, and makes no claims of bypassing any assessment.',
+    technicalHighlight: 'Mock Practice & Study Only · Not Permitted in Live/Proctored Assessments',
+  },
+  {
     id: 'faq-screen-share',
     question: 'How does Codia keep my workspace clean and distraction-free?',
     category: 'Workspace Privacy',
@@ -112,7 +120,7 @@ interface FaqAccordionProps {
 }
 
 export function FaqAccordion({ showHeader = false }: FaqAccordionProps) {
-  const [openItemIds, setOpenItemIds] = useState<string[]>(['faq-screen-share', 'faq-shortcuts']);
+  const [openItemIds, setOpenItemIds] = useState<string[]>(['faq-intended-use', 'faq-screen-share', 'faq-shortcuts']);
 
   const toggleItem = (id: string) => {
     setOpenItemIds((prev) =>

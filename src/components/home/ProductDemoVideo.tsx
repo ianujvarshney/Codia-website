@@ -75,7 +75,7 @@ const CHAPTERS: VideoChapter[] = [
       { label: 'HOTKEY TRIGGER', value: 'Ctrl + Shift + S' },
     ],
     footerNote:
-      'Bypasses conventional local OCR. Visual frame is streamed directly to multimodal vision APIs with resume context.',
+      'Streams screenshots directly to multimodal vision APIs with resume context—no fragile local OCR step needed.',
   },
   {
     id: 'ch-hud',

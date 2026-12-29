@@ -94,7 +94,7 @@ export const MODAL_SCREENS: ModalScreenItem[] = [
     heading: 'AI Solution Response HUD Card',
     subheading: '660 × 560 px · Code Solutions · Multi-Perspective Tabs',
     description:
-      'Authentic production HUD card displaying live interview solutions, sliding window complexity analysis, and suggested talking points in real-time.',
+      'Authentic production HUD card displaying mock practice solutions, sliding window complexity analysis, and structured study talking points in real-time.',
     screenshotSrc: '/hud-solution-card.png',
     icon: Zap,
     hotkey: '⌘⇧S',
